@@ -1,0 +1,60 @@
+{
+  "criteria": {
+    "06c67afe-4bc6-50b7-8abd-a619005adaaa": {
+      "status": "PREBUILD_PASSES",
+      "error_code": "empty-tree",
+      "code_sha256": "a99154d355732800c14569166dd337f96cdf588720242660d6fe6102131e2271",
+      "updated_at": "2026-12-03T17:04:37+00:00",
+      "detail": ""
+    },
+    "3e37ef84-aef0-5c14-b558-243aacc2826c": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "88672bd25fae0a664a52323d88171947a2111f450b369c1467d28e708c0e7d58",
+      "updated_at": "2026-12-03T17:04:37+00:00",
+      "detail": ""
+    },
+    "85a4caf0-f464-55d0-83e5-f4d71ce73040": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "f3da35056475d23a44c7f5ccc49b5bdbd60f851cf153cc9ecb351a237121171e",
+      "updated_at": "2026-12-03T17:04:37+00:00",
+      "detail": ""
+    },
+    "98f38299-0963-53c2-b10b-1108c6b41fc9": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "47b971ece6900fa1b3674aa94f2121bcd4c52f65e9979db1759a9c4e5d95008a",
+      "updated_at": "2026-12-03T17:04:37+00:00",
+      "detail": ""
+    },
+    "aa293887-22f2-58d2-9ac3-1472b5c669b1": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "991ed722170a20ced4910c0de67416eeec2bd1223dff52c4bd9dae954535d1fb",
+      "updated_at": "2026-12-03T17:04:37+00:00",
+      "detail": ""
+    },
+    "b77a60f9-478a-5f94-acaa-b1cfd37651c1": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "7a126bb7008fb7bf5d1e5d7bc4e4f4d25af121b8cf2e013a0171f6de2185c992",
+      "updated_at": "2026-12-03T17:04:37+00:00",
+      "detail": ""
+    },
+    "c7f3bc9e-8f63-53c9-bdee-743f0d02c0f7": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "a97a32f84e45bd61ee1513236965c439fe5f898c5da83c99c23b7ef48c7237b3",
+      "updated_at": "2026-12-03T17:04:37+00:00",
+      "detail": ""
+    },
+    "cc29b286-d301-5a22-b7ed-5fdfac2178ad": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "d738eee8113c0245af8e8ab0ba701f7af78a0cebcd3ce514979d6dac177a4563",
+      "updated_at": "2026-12-03T17:04:37+00:00",
+      "detail": ""
+    }
+  }
+}

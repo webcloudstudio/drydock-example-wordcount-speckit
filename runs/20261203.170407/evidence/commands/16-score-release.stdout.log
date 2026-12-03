@@ -1,0 +1,15 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-03 12:05:24 EST  Calling CODEX/gpt-6-luna (score release)...
+  Completed CODEX/gpt-6-luna (score release)  rc=0
+
+WordCount_speckit: PASSED — 5 of 5
+
+  001-word-count/FR-001  MET       wordcount.py:17–20 reads all stdin bytes, decodes UTF-8, and prints the count; probe: empty input returned 0 with stdout b'0\n'; probe: mixed-whitespace input returned 0 with stdout b'7\n'
+  001-word-count/FR-002  MET       wordcount.py:7 defines separators as space, tab, LF, CR, VT, and FF; probe: mixed-whitespace input counted 7 words; probe: café and 雪 counted as 2 words
+  001-word-count/FR-003  MET       wordcount.py:17–19 catches UnicodeDecodeError and returns 3; probe: invalid UTF-8 returned code 3 and stdout b''
+  001-word-count/FR-004  MET       wordcount.py:10–12 rejects arguments and writes the diagnostic to stderr; probe: argument case returned code 2, stdout b'', and a nonempty diagnostic on stderr
+  001-word-count/SC-001  MET       probe: input b'one two' returned stdout b'2\n'; probe: input b'one two\n' returned stdout b'2\n'
+
+Scorecard: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/workspace/targets/WordCount_speckit/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/workspace/targets/WordCount_speckit/evidence/score-release.json
+Target - committed project workspace git store

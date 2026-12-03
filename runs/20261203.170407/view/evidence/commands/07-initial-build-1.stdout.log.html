@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/07-initial-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/07-initial-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/07-initial-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: WordCount_speckit
+scope: entire project
+frontier: 001-word-count-us1
+git: baseline application b2a40c329b6d
+git: baseline WordCount_speckit 0e65799642a8
+
+BLOCK block-1  name=&quot;Block 1 · Service&quot;  calls_max=7
+  story=001-word-count-us1  &quot;001-word-count US1: Count the words on standard input&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-1 | speckit/001-word-count-us1.md | call=1 | app=0d0a7d549319 target=8dec3036daa9
+    result=ok  rc=0  execution=20261203.170437.698Z-bca07991
+    status  7/8 checks passed
+      story=001-word-count-us1  7/8 checks passed
+        check=b77a60f9-478a-5f94-acaa-b1cfd37651c1  PASS
+        check=aa293887-22f2-58d2-9ac3-1472b5c669b1  PASS
+        check=98f38299-0963-53c2-b10b-1108c6b41fc9  PASS
+        check=3e37ef84-aef0-5c14-b558-243aacc2826c  PASS
+        check=c7f3bc9e-8f63-53c9-bdee-743f0d02c0f7  PASS
+        check=cc29b286-d301-5a22-b7ed-5fdfac2178ad  PASS
+        check=85a4caf0-f464-55d0-83e5-f4d71ce73040  PASS
+        check=06c67afe-4bc6-50b7-8abd-a619005adaaa  UNVERIFIED
+git: block-1 | speckit/001-word-count-us1.md | call=1 | app=unchanged target=e8a9e8be6d3b
+
+  DONE  story=001-word-count-us1  state=closed/implemented  execution=20261203.170437.698Z-bca07991  elapsed=51.0s
+git: block-1 | speckit/001-word-count-us1.md | step_completed | app=unchanged target=d83ecf8986bd
+git: build complete application 5eb35f885a17
+git: build complete WordCount_speckit 2230967de107
+cleanup: removed 1 temporary build working copy
+
+result: 1 built, 0 failed, 0 unchanged
+elapsed: 53 seconds
+time: agent 39s (1 calls) · checks 14s (4 runs, 30 checks) · other 1s
+</pre></article>
+</main>
+</body>
+</html>

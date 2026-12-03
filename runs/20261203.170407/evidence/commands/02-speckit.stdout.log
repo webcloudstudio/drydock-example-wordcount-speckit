@@ -1,0 +1,9 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+speckit: authoring acceptance for 001-word-count-us1
+2026-12-03 12:04:07 EST  Calling CODEX/gpt-6-luna (speckit)...
+  Completed CODEX/gpt-6-luna (speckit)  rc=0
+Spec Kit integrated: 1 node(s), 1 acceptance file(s)
+  manifest:  /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/workspace/targets/WordCount_speckit/MANIFEST.md
+  index:     /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/workspace/targets/WordCount_speckit/SPECKIT.json
+  coverage:  /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/workspace/targets/WordCount_speckit/SPECKIT_COVERAGE.md
+Next: drydock build WordCount_speckit

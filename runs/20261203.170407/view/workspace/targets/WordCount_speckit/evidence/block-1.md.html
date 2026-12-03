@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount_speckit/evidence/block-1.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount_speckit/evidence/block-1.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount_speckit/evidence/block-1.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 1 · Service (block-1)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-03</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 2844</li><li>execution id: 20261203.170437.698Z-bca07991</li></ul>
+<h2>Stories built</h2>
+<ul><li>001-word-count US1: Count the words on standard input (001-word-count-us1) [story]</li></ul>
+<h2>Missing context</h2>
+<ul><li>compass: COMPASS.md</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 972)</li><li>implements: speckit/001-word-count-us1.md (SP 1236)</li><li>context: specs/001-word-count/spec.md (SP 457)</li><li>context: .specify/memory/constitution.md (SP 111)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>tests/test_wordcount.py</li><li>wordcount.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: b77a60f9-478a-5f94-acaa-b1cfd37651c1 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario 001-word-count-us1-s1 and FR-001 by checking empty input produces exactly <code>0\n</code> and exit code 0.&gt; return code: 1 stderr: --- drydock: values at failure --- result = CompletedProcess(args=[&#x27;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3&#x27;, &#x27;wordcount.py&#x27;], returncode=2, stdout=b&#x27;&#x27;, stderr=b&quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3: can&#x27;t open file &#x27;/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/build/.drydock-candidates/156218c3-580f-4374-9b32-3ceafd0f1f6d/142c2d04-d9a1-405f-ba46-e3b7db797746/application/word… (+50 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;b77a60f9-478a-5f94-acaa-b1cfd37651c1.py&quot;, line 11, in &lt;module&gt; assert result.stdout == b&quot;0\n&quot; ^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>RED: aa293887-22f2-58d2-9ac3-1472b5c669b1 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario 001-word-count-us1-s2 and FR-002 by checking space, tab, and line-break-only input counts as zero.&gt; return code: 1 stderr: --- drydock: values at failure --- result = CompletedProcess(args=[&#x27;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3&#x27;, &#x27;wordcount.py&#x27;], returncode=2, stdout=b&#x27;&#x27;, stderr=b&quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3: can&#x27;t open file &#x27;/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/build/.drydock-candidates/156218c3-580f-4374-9b32-3ceafd0f1f6d/142c2d04-d9a1-405f-ba46-e3b7db797746/application/word… (+50 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;aa293887-22f2-58d2-9ac3-1472b5c669b1.py&quot;, line 11, in &lt;module&gt; assert result.stdout == b&quot;0\n&quot; ^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>RED: 98f38299-0963-53c2-b10b-1108c6b41fc9 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario 001-word-count-us1-s3 by checking the specified multi-line input produces exactly five words and one LF.&gt; return code: 1 stderr: --- drydock: values at failure --- result = CompletedProcess(args=[&#x27;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3&#x27;, &#x27;wordcount.py&#x27;], returncode=2, stdout=b&#x27;&#x27;, stderr=b&quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3: can&#x27;t open file &#x27;/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/build/.drydock-candidates/156218c3-580f-4374-9b32-3ceafd0f1f6d/142c2d04-d9a1-405f-ba46-e3b7db797746/application/word… (+50 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;98f38299-0963-53c2-b10b-1108c6b41fc9.py&quot;, line 11, in &lt;module&gt; assert result.stdout == b&quot;5\n&quot; ^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>RED: 3e37ef84-aef0-5c14-b558-243aacc2826c (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario 001-word-count-us1-s4 and SC-001 by checking input without a final newline produces the same count and exact LF-terminated output.&gt; return code: 1 stderr: --- drydock: values at failure --- result = CompletedProcess(args=[&#x27;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3&#x27;, &#x27;wordcount.py&#x27;], returncode=2, stdout=b&#x27;&#x27;, stderr=b&quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3: can&#x27;t open file &#x27;/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/build/.drydock-candidates/156218c3-580f-4374-9b32-3ceafd0f1f6d/142c2d04-d9a1-405f-ba46-e3b7db797746/application/word… (+50 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;3e37ef84-aef0-5c14-b558-243aacc2826c.py&quot;, line 11, in &lt;module&gt; assert result.stdout == b&quot;2\n&quot; ^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>RED: c7f3bc9e-8f63-53c9-bdee-743f0d02c0f7 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures FR-001 by checking UTF-8 input containing non-ASCII word characters is decoded and counted.&gt; return code: 1 stderr: --- drydock: values at failure --- result = CompletedProcess(args=[&#x27;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3&#x27;, &#x27;wordcount.py&#x27;], returncode=2, stdout=b&#x27;&#x27;, stderr=b&quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3: can&#x27;t open file &#x27;/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/build/.drydock-candidates/156218c3-580f-4374-9b32-3ceafd0f1f6d/142c2d04-d9a1-405f-ba46-e3b7db797746/application/word… (+50 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;c7f3bc9e-8f63-53c9-bdee-743f0d02c0f7.py&quot;, line 11, in &lt;module&gt; assert result.stdout == b&quot;3\n&quot; ^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>RED: cc29b286-d301-5a22-b7ed-5fdfac2178ad (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures FR-002 by checking carriage return, vertical tab, and form feed separate words, while non-breaking space outside the specified whitespace set remains within a word.&gt; return code: 1 stderr: --- drydock: values at failure --- result = CompletedProcess(args=[&#x27;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3&#x27;, &#x27;wordcount.py&#x27;], returncode=2, stdout=b&#x27;&#x27;, stderr=b&quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3: can&#x27;t open file &#x27;/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/build/.drydock-candidates/156218c3-580f-4374-9b32-3ceafd0f1f6d/142c2d04-d9a1-405f-ba46-e3b7db797746/application/word… (+50 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;cc29b286-d301-5a22-b7ed-5fdfac2178ad.py&quot;, line 11, in &lt;module&gt; assert result.stdout == b&quot;4\n&quot; ^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>RED: 85a4caf0-f464-55d0-83e5-f4d71ce73040 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures FR-003 by checking invalid UTF-8 exits 3 and leaves standard output empty.&gt; return code: 1 stderr: --- drydock: values at failure --- result = CompletedProcess(args=[&#x27;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3&#x27;, &#x27;wordcount.py&#x27;], returncode=2, stdout=b&#x27;&#x27;, stderr=b&quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3: can&#x27;t open file &#x27;/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/build/.drydock-candidates/156218c3-580f-4374-9b32-3ceafd0f1f6d/142c2d04-d9a1-405f-ba46-e3b7db797746/application/word… (+50 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;85a4caf0-f464-55d0-83e5-f4d71ce73040.py&quot;, line 11, in &lt;module&gt; assert result.returncode == 3 ^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): 06c67afe-4bc6-50b7-8abd-a619005adaaa (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures FR-004 by checking any command-line argument exits 2, emits no standard output, and sends diagnostics to standard error.&gt; return code: 0</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: b77a60f9-478a-5f94-acaa-b1cfd37651c1 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario 001-word-count-us1-s1 and FR-001 by checking empty input produces exactly <code>0\n</code> and exit code 0.&gt; target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: aa293887-22f2-58d2-9ac3-1472b5c669b1 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario 001-word-count-us1-s2 and FR-002 by checking space, tab, and line-break-only input counts as zero.&gt; target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 98f38299-0963-53c2-b10b-1108c6b41fc9 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario 001-word-count-us1-s3 by checking the specified multi-line input produces exactly five words and one LF.&gt; target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 3e37ef84-aef0-5c14-b558-243aacc2826c (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario 001-word-count-us1-s4 and SC-001 by checking input without a final newline produces the same count and exact LF-terminated output.&gt; target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: c7f3bc9e-8f63-53c9-bdee-743f0d02c0f7 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures FR-001 by checking UTF-8 input containing non-ASCII word characters is decoded and counted.&gt; target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: cc29b286-d301-5a22-b7ed-5fdfac2178ad (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures FR-002 by checking carriage return, vertical tab, and form feed separate words, while non-breaking space outside the specified whitespace set remains within a word.&gt; target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>PASS: 85a4caf0-f464-55d0-83e5-f4d71ce73040 (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures FR-003 by checking invalid UTF-8 exits 3 and leaves standard output empty.&gt; target interpreter: /home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3 provisioning: not required return code: 0</p>
+<ul><li>UNVERIFIED: 06c67afe-4bc6-50b7-8abd-a619005adaaa (speckit/001-word-count-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures FR-004 by checking any command-line argument exits 2, emits no standard output, and sends diagnostics to standard error.&gt; provisioning: not required error: excluded check: PREBUILD_PASSES empty-tree</p>
+<h2>Build summary</h2>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>wordcount.py</li><li>tests/test_wordcount.py</li></ul>
+<p>SUMMARY: Implemented the UTF-8 stdin word counter, including the specified whitespace set and error exit codes. Added eight CLI behavior tests; <code>pytest -q -c /dev/null tests/test_wordcount.py</code> passed (8 passed).</p>
+<p>BLOCKERS:</p>
+<ul><li>COMPASS.md and MANIFEST.md were absent from the build directory, so their path guardrails could not be inspected.</li><li><code>pytest -q</code> could not run because parent pytest configuration passed the unsupported <code>--maxprocesses=8</code> option.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-12-03T17:05:44+00:00",
+  "target": "WordCount_speckit",
+  "verdict": "PASSED",
+  "verdict_line": "WordCount_speckit: PASSED \u2014 5 of 5",
+  "statement": "WordCount_speckit: PASSED \u2014 5 of 5\n\n  001-word-count/FR-001  MET       wordcount.py:17\u201320 reads all stdin bytes, decodes UTF-8, and prints the count; probe: empty input returned 0 with stdout b'0\\n'; probe: mixed-whitespace input returned 0 with stdout b'7\\n'\n  001-word-count/FR-002  MET       wordcount.py:7 defines separators as space, tab, LF, CR, VT, and FF; probe: mixed-whitespace input counted 7 words; probe: caf\u00e9 and \u96ea counted as 2 words\n  001-word-count/FR-003  MET       wordcount.py:17\u201319 catches UnicodeDecodeError and returns 3; probe: invalid UTF-8 returned code 3 and stdout b''\n  001-word-count/FR-004  MET       wordcount.py:10\u201312 rejects arguments and writes the diagnostic to stderr; probe: argument case returned code 2, stdout b'', and a nonempty diagnostic on stderr\n  001-word-count/SC-001  MET       probe: input b'one two' returned stdout b'2\\n'; probe: input b'one two\\n' returned stdout b'2\\n'",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "python3",
+      "/home/barlo/projects/drydock/uat/WordCount_speckit/grader/baseline.py",
+      "."
+    ],
+    "return_code": 0,
+    "duration_ms": 154,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "fada27abf5ac0d4c",
+    "stdout": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "001-word-count/FR-001",
+      "verdict": "MET",
+      "rationale": "The CLI decoded UTF-8 input and emitted a base-10 count followed by LF with exit code 0, including for empty input.",
+      "evidence": [
+        "wordcount.py:17\u201320 reads all stdin bytes, decodes UTF-8, and prints the count",
+        "probe: empty input returned 0 with stdout b'0\\n'",
+        "probe: mixed-whitespace input returned 0 with stdout b'7\\n'"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/FR-002",
+      "verdict": "MET",
+      "rationale": "The CLI counted runs separated by each specified whitespace character while keeping non-ASCII words intact.",
+      "evidence": [
+        "wordcount.py:7 defines separators as space, tab, LF, CR, VT, and FF",
+        "probe: mixed-whitespace input counted 7 words",
+        "probe: caf\u00e9 and \u96ea counted as 2 words"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/FR-003",
+      "verdict": "MET",
+      "rationale": "Invalid UTF-8 returned exit code 3 with empty standard output.",
+      "evidence": [
+        "wordcount.py:17\u201319 catches UnicodeDecodeError and returns 3",
+        "probe: invalid UTF-8 returned code 3 and stdout b''"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/FR-004",
+      "verdict": "MET",
+      "rationale": "An unexpected command-line argument returned exit code 2, emitted no standard output, and wrote a diagnostic to standard error.",
+      "evidence": [
+        "wordcount.py:10\u201312 rejects arguments and writes the diagnostic to stderr",
+        "probe: argument case returned code 2, stdout b'', and a nonempty diagnostic on stderr"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/SC-001",
+      "verdict": "MET",
+      "rationale": "The count was 2 both with and without a final newline.",
+      "evidence": [
+        "probe: input b'one two' returned stdout b'2\\n'",
+        "probe: input b'one two\\n' returned stdout b'2\\n'"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [],
+  "improvements": [],
+  "identities": {
+    "code": "5eb35f885a17069dd45a8d460e25d516c5c5d335",
+    "sea_trials": "4701d37d96f0378e5f39dd81db24113d29da224756bfdf8e3151afc8da50fa28",
+    "blueprint": {}
+  },
+  "execution_id": "20261203.170524.181Z-02a3ee37"
+}

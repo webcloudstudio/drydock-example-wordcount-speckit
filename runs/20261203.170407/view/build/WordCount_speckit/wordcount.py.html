@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount_speckit/wordcount.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount_speckit/wordcount.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/WordCount_speckit/wordcount.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Count whitespace-delimited words from standard input.&quot;&quot;&quot;
+
+import re
+import sys
+
+
+_WHITESPACE = re.compile(r&quot;[ \t\n\r\v\f]+&quot;)
+
+
+def main() -&gt; int:
+    if len(sys.argv) != 1:
+        print(&quot;wordcount.py accepts no arguments&quot;, file=sys.stderr)
+        return 2
+
+    try:
+        text = sys.stdin.buffer.read().decode(&quot;utf-8&quot;)
+    except UnicodeDecodeError:
+        return 3
+
+    words = [part for part in _WHITESPACE.split(text) if part]
+    print(len(words))
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</pre></article>
+</main>
+</body>
+</html>

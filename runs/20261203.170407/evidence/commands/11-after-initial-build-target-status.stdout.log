@@ -1,0 +1,25 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/workspace/targets/WordCount_speckit
+  Name            WordCount_speckit
+  Phase           Loop
+  State           1 closed/implemented
+  Build evidence  Build 156218c3-580f-4374-9b32-3ceafd0f1f6d: passing=5eb35f885a17069dd45a8d460e25d516c5c5d335 applied=1 superseded=0 workspace=/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.170407/build/WordCount_speckit
+  Build evidence  Criteria: terminal=0; executions=16
+  Build evidence  Measurement: 22 criterion runs; unknown=0; coverage is a lower bound
+  Build evidence  Coverage dimensions: child_processes=partial, file_writes=partial, native=unavailable, python=observed, services=unknown, threads=observed
+  Build evidence  Core 759b0aa2-1a18-42ad-9aba-64a95905f030: active measured radius=16; build=156218c3-580f-4374-9b32-3ceafd0f1f6d
+  Metadata        built · complete
+  Sources         0 imported · 1 authored blueprint files
+  Blueprint       ✗  3 errors · 0 warnings
+    ✗  Required files: README.md is missing
+    ✗  Required files: ARCHITECTURE.md is missing
+    ✗  METADATA fields: short_description not set in METADATA.md
+       → Set `short_description:` in WordCount_speckit/METADATA.md to one line describing the project, or run `drydock analyze WordCount_speckit` to have one proposed from the sources.
+  Plan            1 closed/implemented
+  Frontier        (none)
+  Workflow        2 steps
+                  Initialize         complete at 2026-12-03T17:04:07.622+00:00
+                  Build              complete at 2026-12-03T17:05:21.057+00:00
+  Next step       drydock refit WordCount_speckit BOTH <Scope> <Change>
