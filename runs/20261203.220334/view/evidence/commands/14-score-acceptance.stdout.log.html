@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/14-score-acceptance.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/14-score-acceptance.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/14-score-acceptance.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Acceptance verification: WordCount_speckit  (2026-12-03T22:04:49+00:00)
+  PASS 7   FAIL 0   UNVERIFIED 0   PREPASSED 1   (8 AC)
+  Recorded passing commit 7154ba25c7a4 for Refit
+
+  ✓ PASS        a2435ca4-fb8b-57a2-a820-3afa1c90d6ed  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        4e4d8e61-62a7-5c6d-957e-62fc294b4f63  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        da7f6459-5112-5a49-8bd7-6edb72816ef8  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        3a9d50dc-1af5-5790-b6f9-ed02eb42da7e  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        7ba4cb88-a716-56bb-9742-a8601836d04f  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        9c9aa8a2-4fb3-587b-bc72-b65b9a368f36  001-word-count-us1  speckit/001-word-count-us1.md
+  ~ PREPASSED   44ccc879-367a-58c5-a4ad-32f64534a03e  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        6871e08c-b59c-5669-ab4f-82cada84fe2e  001-word-count-us1  speckit/001-word-count-us1.md
+
+  ~ PREPASSED   44ccc879-367a-58c5-a4ad-32f64534a03e
+        intent: &lt;Intent: Measures FR-004 by checking any command-line argument exits with status 2, emits no standard output, and writes a diagnostic to standard error.&gt;
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  Run `drydock score ac WordCount_speckit --full` for untruncated output per failure.
+
+
+  Proof coverage: 7 of 8 criteria are proof — green here, and observed red before the work that turned them green.
+    1 are not. Each names a story whose acceptance did not test it.
+
+    PREPASSED  44ccc879-367a-58c5-a4ad-32f64534a03e  001-word-count-us1  speckit/001-word-count-us1.md
+               green before its block built
+
+Soundings: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.220334/workspace/targets/WordCount_speckit/SOUNDINGS.md
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

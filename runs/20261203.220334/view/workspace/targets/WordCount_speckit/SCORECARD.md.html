@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount_speckit/SCORECARD.md</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount_speckit/SCORECARD.md</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/WordCount_speckit/SCORECARD.md">Raw file</a></div></header>
+<article class="doc"><h1>Scorecard: WordCount_speckit</h1>
+<h2>Specification</h2>
+<blockquote><p><strong>NOT YET RUN</strong> drydock score spec WordCount_speckit</p></blockquote>
+<h2>Acceptance</h2>
+<blockquote><p><strong>PASSED</strong> drydock score ac WordCount_speckit · 2026-12-03T22:04:50.773+00:00</p></blockquote>
+<p>PASS 7   FAIL 0   UNVERIFIED 0   PREPASSED 1   (8 AC total)</p>
+<h2>Build</h2>
+<blockquote><p><strong>RECORDED</strong> drydock score build WordCount_speckit</p></blockquote>
+<p>Blocks: 1   Repaired: 0   Failed: 0<br>Tokens: 143,574 (cached 117,120, output 2,028)   Cache hit rate: 82.7%</p>
+<h2>Release</h2>
+<blockquote><p><strong>RELEASED</strong> drydock score release WordCount_speckit · 2026-12-03T22:05:11.474+00:00</p></blockquote>
+<ul><li>Verdict: PASSED</li></ul>
+<p>WordCount_speckit: PASSED — 5 of 5</p>
+<p>001-word-count/FR-001  MET       wordcount.py reads sys.stdin.buffer and decodes UTF-8; probe: input <code>one two\nthree</code> produced <code>3\n</code>, exit 0 001-word-count/FR-002  MET       wordcount.py:7 defines space, tab, LF, CR, vertical tab, and form feed as separators; probe: input containing each separator produced a count of 7 001-word-count/FR-003  MET       wordcount.py catches UnicodeDecodeError and returns 3; probe: byte <code>0xff</code> produced empty stdout, exit 3 001-word-count/FR-004  MET       wordcount.py checks for extra arguments and prints its diagnostic to stderr; probe: invocation with <code>x</code> produced empty stdout, exit 2, nonempty stderr 001-word-count/SC-001  MET       probe: <code>one two</code> produced <code>2\n</code>; probe: <code>one two\n</code> produced <code>2\n</code></p>
+<h2>Project acceptance</h2>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Type</th><th>Criterion</th><th>Verdict</th><th>Observed</th></tr></thead><tbody><tr><td>001-word-count/FR-001</td><td>behavioral</td><td><code>python wordcount.py</code> reads all of standard input as UTF-8 and writes the number of words as a base-10 integer followed by LF. The exit code is 0.</td><td>MET</td><td>wordcount.py reads sys.stdin.buffer and decodes UTF-8; probe: input <code>one two\nthree</code> produced <code>3\n</code>, exit 0</td></tr><tr><td>001-word-count/FR-002</td><td>behavioral</td><td>A word is a maximal run of characters none of which is whitespace. Whitespace is space, tab, line feed, carriage return, vertical tab and form feed.</td><td>MET</td><td>wordcount.py:7 defines space, tab, LF, CR, vertical tab, and form feed as separators; probe: input containing each separator produced a count of 7</td></tr><tr><td>001-word-count/FR-003</td><td>behavioral</td><td>Input that is not valid UTF-8 exits 3 with empty standard output.</td><td>MET</td><td>wordcount.py catches UnicodeDecodeError and returns 3; probe: byte <code>0xff</code> produced empty stdout, exit 3</td></tr><tr><td>001-word-count/FR-004</td><td>behavioral</td><td>Any command-line argument exits 2 with empty standard output. Diagnostics go to standard error.</td><td>MET</td><td>wordcount.py checks for extra arguments and prints its diagnostic to stderr; probe: invocation with <code>x</code> produced empty stdout, exit 2, nonempty stderr</td></tr><tr><td>001-word-count/SC-001</td><td>outcome</td><td>The count is identical whether or not the input ends with a newline.</td><td>MET</td><td>probe: <code>one two</code> produced <code>2\n</code>; probe: <code>one two\n</code> produced <code>2\n</code></td></tr></tbody></table></div></article>
+</main>
+</body>
+</html>

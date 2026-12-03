@@ -1,0 +1,79 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "core_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "criteria": [
+          {
+            "criterion_id": "a2435ca4-fb8b-57a2-a820-3afa1c90d6ed",
+            "local_id": "001-word-count-us1-s1",
+            "revision_sha256": "0835511c6caafa4bdc14cc0399ec6304c860d61700a7ea8e3c48b9c6bcbeb0a7"
+          },
+          {
+            "criterion_id": "4e4d8e61-62a7-5c6d-957e-62fc294b4f63",
+            "local_id": "001-word-count-us1-s2",
+            "revision_sha256": "57d42f9409f4de0205fe13d646d333df1fdd6d662d932dda452740ba9f372b8b"
+          },
+          {
+            "criterion_id": "da7f6459-5112-5a49-8bd7-6edb72816ef8",
+            "local_id": "001-word-count-us1-s3",
+            "revision_sha256": "71763f407ad5f48bf814775e761aeb17fb62723d722a46fed91b6cd74a6b85bc"
+          },
+          {
+            "criterion_id": "3a9d50dc-1af5-5790-b6f9-ed02eb42da7e",
+            "local_id": "001-word-count-us1-s4",
+            "revision_sha256": "41537beca9734009009d00e352abd06243521809e82b45a2f4c585e1a29c3822"
+          },
+          {
+            "criterion_id": "7ba4cb88-a716-56bb-9742-a8601836d04f",
+            "local_id": "001-word-count-us1-fr002",
+            "revision_sha256": "3c2a3c61db91a838698ef8d65a45188a36750d3f55afc4f65908f731b646cea4"
+          },
+          {
+            "criterion_id": "9c9aa8a2-4fb3-587b-bc72-b65b9a368f36",
+            "local_id": "001-word-count-us1-fr003",
+            "revision_sha256": "c25b61dadcfacc2653a8071333e2c6e27e8299ffa9d64ff5d4a4f5d8ef95fa2b"
+          },
+          {
+            "criterion_id": "44ccc879-367a-58c5-a4ad-32f64534a03e",
+            "local_id": "001-word-count-us1-fr004",
+            "revision_sha256": "6e83c982aae6c14498770200a6952252ecfed18f959e345559b0872f50fde05b"
+          },
+          {
+            "criterion_id": "6871e08c-b59c-5669-ab4f-82cada84fe2e",
+            "local_id": "001-word-count-us1-fr001-utf8",
+            "revision_sha256": "fa63b46b5dad2c0d08edc4b3360bd9b70de761497e9a20a69cedd21224f8131b"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "c1dd3e44-5b8a-4cac-8e12-1b196aa1bec2:0",
+        "operation_id": "c1dd3e44-5b8a-4cac-8e12-1b196aa1bec2",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/speckit/001-word-count-us1.md",
+        "source_sha256": "2bb4846a39f8f5a65d1e48106922a25dbb590538e2d610f11593fa818b51bb29"
+      }
+    }
+  ],
+  "expected_head": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "c1dd3e44-5b8a-4cac-8e12-1b196aa1bec2",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+  "writes": {
+    "blueprint/speckit/001-word-count-us1.md": {
+      "post_sha256": "4dedf301d2243c26559750344b45d395587c3a9367ffdcb92badfb0dbf0c496e",
+      "pre_sha256": "4dedf301d2243c26559750344b45d395587c3a9367ffdcb92badfb0dbf0c496e"
+    }
+  }
+}

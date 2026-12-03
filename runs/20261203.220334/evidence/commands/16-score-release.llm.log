@@ -1,0 +1,4 @@
+--- llm 1/1 · score release · codex gpt-6-luna · 20261203.220451.083Z-bf1d6b19 ---
+2026-12-03 17:04:51 EST  Calling CODEX/gpt-6-luna (score release)...
+  Completed CODEX/gpt-6-luna (score release)  rc=0
+    elapsed=20.4s   cached=41,984 (73% hit)   uncached=15,826   out=892   tps=43.8

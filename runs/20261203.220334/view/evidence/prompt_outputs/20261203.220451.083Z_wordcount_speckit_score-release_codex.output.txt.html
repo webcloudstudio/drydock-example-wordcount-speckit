@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261203.220451.083Z_wordcount_speckit_score-release_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261203.220451.083Z_wordcount_speckit_score-release_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261203.220451.083Z_wordcount_speckit_score-release_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>{&quot;criteria&quot;:[{&quot;id&quot;:&quot;001-word-count/FR-001&quot;,&quot;verdict&quot;:&quot;MET&quot;,&quot;rationale&quot;:&quot;The command decoded all stdin as UTF-8 and printed the expected base-10 count with LF and exit code 0.&quot;,&quot;evidence&quot;:[&quot;wordcount.py reads sys.stdin.buffer and decodes UTF-8&quot;,&quot;probe: input `one two\\nthree` produced `3\\n`, exit 0&quot;]},{&quot;id&quot;:&quot;001-word-count/FR-002&quot;,&quot;verdict&quot;:&quot;MET&quot;,&quot;rationale&quot;:&quot;The implementation splits on exactly the six specified whitespace characters and counted the probe input correctly.&quot;,&quot;evidence&quot;:[&quot;wordcount.py:7 defines space, tab, LF, CR, vertical tab, and form feed as separators&quot;,&quot;probe: input containing each separator produced a count of 7&quot;]},{&quot;id&quot;:&quot;001-word-count/FR-003&quot;,&quot;verdict&quot;:&quot;MET&quot;,&quot;rationale&quot;:&quot;Invalid UTF-8 produced empty stdout and exit code 3.&quot;,&quot;evidence&quot;:[&quot;wordcount.py catches UnicodeDecodeError and returns 3&quot;,&quot;probe: byte `0xff` produced empty stdout, exit 3&quot;]},{&quot;id&quot;:&quot;001-word-count/FR-004&quot;,&quot;verdict&quot;:&quot;MET&quot;,&quot;rationale&quot;:&quot;An argument produced empty stdout, exit code 2, and a diagnostic on stderr.&quot;,&quot;evidence&quot;:[&quot;wordcount.py checks for extra arguments and prints its diagnostic to stderr&quot;,&quot;probe: invocation with `x` produced empty stdout, exit 2, nonempty stderr&quot;]},{&quot;id&quot;:&quot;001-word-count/SC-001&quot;,&quot;verdict&quot;:&quot;MET&quot;,&quot;rationale&quot;:&quot;The input `one two` produced the same count with and without a trailing newline.&quot;,&quot;evidence&quot;:[&quot;probe: `one two` produced `2\\n`&quot;,&quot;probe: `one two\\n` produced `2\\n`&quot;]}],&quot;improvements&quot;:[]}</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Next: (no actionable steps — all done or blocked)
+
+Blueprint: WordCount_speckit
+Target: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.220334/workspace/targets/WordCount_speckit
+Rows: <state> <type>  <Name>  [<id>]   — pass [<id>] to --step
+Block: Build Block 1 · Service  [block-1]   — [built] story 001-word-count US1: Count the words on standard input  [001-word-count-us1] — complete
+
+Steps: 1 total — 0 done, 1 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+Buildable now: (none)

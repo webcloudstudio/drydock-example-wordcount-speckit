@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount_speckit/tests/test_wordcount.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount_speckit/tests/test_wordcount.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/WordCount_speckit/tests/test_wordcount.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavior tests for the wordcount command-line program.&quot;&quot;&quot;
+
+import subprocess
+import sys
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    (&quot;input_bytes&quot;, &quot;expected&quot;),
+    [
+        (b&quot;&quot;, b&quot;0\n&quot;),
+        (b&quot; \t\n \t\n&quot;, b&quot;0\n&quot;),
+        (b&quot;one two\nthree  four\n\nfive\n&quot;, b&quot;5\n&quot;),
+        (b&quot;alpha beta&quot;, b&quot;2\n&quot;),
+        (&quot;café naïve ☕&quot;.encode(&quot;utf-8&quot;), b&quot;3\n&quot;),
+        (&quot;a\rb\vc\fd\u00a0e&quot;.encode(&quot;utf-8&quot;), b&quot;4\n&quot;),
+    ],
+)
+def test_counts_words_from_stdin(input_bytes: bytes, expected: bytes) -&gt; None:
+    result = subprocess.run(
+        [sys.executable, &quot;wordcount.py&quot;], input=input_bytes, capture_output=True
+    )
+    assert result.stdout == expected
+    assert result.returncode == 0
+
+
+def test_rejects_invalid_utf8_without_stdout() -&gt; None:
+    result = subprocess.run(
+        [sys.executable, &quot;wordcount.py&quot;], input=b&quot;\xff&quot;, capture_output=True
+    )
+    assert result.stdout == b&quot;&quot;
+    assert result.returncode == 3
+
+
+def test_rejects_arguments_without_stdout() -&gt; None:
+    result = subprocess.run(
+        [sys.executable, &quot;wordcount.py&quot;, &quot;unexpected&quot;],
+        input=b&quot;one&quot;,
+        capture_output=True,
+    )
+    assert result.stdout == b&quot;&quot;
+    assert result.returncode == 2
+    assert result.stderr != b&quot;&quot;
+</pre></article>
+</main>
+</body>
+</html>

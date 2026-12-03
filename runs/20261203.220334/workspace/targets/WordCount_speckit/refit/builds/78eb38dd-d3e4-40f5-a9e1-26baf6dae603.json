@@ -1,0 +1,121 @@
+{
+  "applied": {
+    "492774b0-71e0-4679-8462-c686ea143254": 1
+  },
+  "build_id": "78eb38dd-d3e4-40f5-a9e1-26baf6dae603",
+  "consumed_contracts": {
+    "492774b0-71e0-4679-8462-c686ea143254": []
+  },
+  "directories": [
+    "tests"
+  ],
+  "files": {
+    "README.md": "ed700d44c9b12a3c2eb7ace784bfa31cef07aeef0b6f2b39e41dd538243eaccd",
+    "pyproject.toml": "97fc7a9055468338c3655f0547c8058a782cf429177fd70921801692ffc73931",
+    "tests/test_wordcount.py": "86a1434a264a5f6b5a55f21440c3b4f1d1e4f990384a4ac1a8e061c70b207378",
+    "wordcount.py": "32887f593af220857ad9ee91583dd6a4c51e57f81f8743214f26c744efd211a0"
+  },
+  "last_passing_commit": "7154ba25c7a4dab3db7392eabbe684c3f29c7dbf",
+  "last_step": {
+    "application_commit": "7154ba25c7a4dab3db7392eabbe684c3f29c7dbf",
+    "consumed_contracts": {
+      "492774b0-71e0-4679-8462-c686ea143254": []
+    },
+    "governing": [
+      {
+        "blueprint_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "core_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "criterion_id": "a2435ca4-fb8b-57a2-a820-3afa1c90d6ed",
+        "local_id": "001-word-count-us1-s1",
+        "revision_sha256": "0835511c6caafa4bdc14cc0399ec6304c860d61700a7ea8e3c48b9c6bcbeb0a7",
+        "source_commit": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+        "source_path": "blueprint/speckit/001-word-count-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "core_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "criterion_id": "4e4d8e61-62a7-5c6d-957e-62fc294b4f63",
+        "local_id": "001-word-count-us1-s2",
+        "revision_sha256": "57d42f9409f4de0205fe13d646d333df1fdd6d662d932dda452740ba9f372b8b",
+        "source_commit": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+        "source_path": "blueprint/speckit/001-word-count-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "core_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "criterion_id": "da7f6459-5112-5a49-8bd7-6edb72816ef8",
+        "local_id": "001-word-count-us1-s3",
+        "revision_sha256": "71763f407ad5f48bf814775e761aeb17fb62723d722a46fed91b6cd74a6b85bc",
+        "source_commit": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+        "source_path": "blueprint/speckit/001-word-count-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "core_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "criterion_id": "3a9d50dc-1af5-5790-b6f9-ed02eb42da7e",
+        "local_id": "001-word-count-us1-s4",
+        "revision_sha256": "41537beca9734009009d00e352abd06243521809e82b45a2f4c585e1a29c3822",
+        "source_commit": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+        "source_path": "blueprint/speckit/001-word-count-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "core_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "criterion_id": "7ba4cb88-a716-56bb-9742-a8601836d04f",
+        "local_id": "001-word-count-us1-fr002",
+        "revision_sha256": "3c2a3c61db91a838698ef8d65a45188a36750d3f55afc4f65908f731b646cea4",
+        "source_commit": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+        "source_path": "blueprint/speckit/001-word-count-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "core_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "criterion_id": "9c9aa8a2-4fb3-587b-bc72-b65b9a368f36",
+        "local_id": "001-word-count-us1-fr003",
+        "revision_sha256": "c25b61dadcfacc2653a8071333e2c6e27e8299ffa9d64ff5d4a4f5d8ef95fa2b",
+        "source_commit": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+        "source_path": "blueprint/speckit/001-word-count-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "core_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "criterion_id": "44ccc879-367a-58c5-a4ad-32f64534a03e",
+        "local_id": "001-word-count-us1-fr004",
+        "revision_sha256": "6e83c982aae6c14498770200a6952252ecfed18f959e345559b0872f50fde05b",
+        "source_commit": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+        "source_path": "blueprint/speckit/001-word-count-us1.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "core_id": "492774b0-71e0-4679-8462-c686ea143254",
+        "criterion_id": "6871e08c-b59c-5669-ab4f-82cada84fe2e",
+        "local_id": "001-word-count-us1-fr001-utf8",
+        "revision_sha256": "fa63b46b5dad2c0d08edc4b3360bd9b70de761497e9a20a69cedd21224f8131b",
+        "source_commit": "9939179dbe4268b64fa8ffe9e8874e13e442a2a0",
+        "source_path": "blueprint/speckit/001-word-count-us1.md",
+        "specification_revision": 1
+      }
+    ],
+    "operation_id": "11b127c2-368e-48bc-ae44-a573e20bef0c",
+    "supersessions": [],
+    "versions": {
+      "492774b0-71e0-4679-8462-c686ea143254": 1
+    }
+  },
+  "publication_operation": "11b127c2-368e-48bc-ae44-a573e20bef0c",
+  "resources": {
+    ".venv": null,
+    "venv": null
+  },
+  "retired_criteria": [],
+  "schema_version": 1,
+  "speckit_accepted_source": "e13abca939201b57c00584417fd1d6ce677799eee688f5a034cb53f89a689699",
+  "workspace": "/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261203.220334/build/WordCount_speckit"
+}
