@@ -1,0 +1,24 @@
+{
+  "blueprints": {
+    "28fe4993-cc53-4c31-be1a-34302e37f6c2": {
+      "core_id": "28fe4993-cc53-4c31-be1a-34302e37f6c2",
+      "lifecycle": "Active",
+      "path": "blueprint/speckit/001-word-count-us1.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "bc420d23c1f97d24a53ac59291c4d2ccff2a81b29858f2cfd24346aab1ba0aa9"
+    }
+  },
+  "ownership": {
+    "28fe4993-cc53-4c31-be1a-34302e37f6c2": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/speckit/001-word-count-us1.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}

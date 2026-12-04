@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount_speckit/blueprint/speckit/001-word-count-us1.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount_speckit/blueprint/speckit/001-word-count-us1.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/WordCount_speckit/blueprint/speckit/001-word-count-us1.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 28fe4993-cc53-4c31-be1a-34302e37f6c2 drydock_core_id: 28fe4993-cc53-4c31-be1a-34302e37f6c2</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: e13abca939201b57c00584417fd1d6ce677799eee688f5a034cb53f89a689699 --&gt;</p>
+<h1>ACCEPTANCE: 001-word-count US1: Count the words on standard input</h1>
+<p>&lt;!-- Drydock-managed acceptance companion. Edit the original Spec Kit source. --&gt;</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Node</td><td><code>001-word-count-us1</code></td></tr><tr><td>Kind</td><td>story</td></tr><tr><td>Feature</td><td><code>001-word-count</code></td></tr></tbody></table></div>
+<h2>Sources</h2>
+<ul><li><code>specs/001-word-count/spec.md</code> sha256 <code>94e3da8b34918f9d</code></li><li><code>.specify/memory/constitution.md</code> sha256 <code>e59040e288dc8986</code></li></ul>
+<h2>Source Scenarios</h2>
+<ul><li><code>001-word-count-us1-s1</code> — <strong>Given</strong> empty standard input, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>0</code> followed by a newline and the exit code is 0.</li><li><code>001-word-count-us1-s2</code> — <strong>Given</strong> standard input holding only spaces, tabs and line breaks, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>0</code> followed by a newline.</li><li><code>001-word-count-us1-s3</code> — <strong>Given</strong> the input <code>one two</code>, a newline, <code>three  four</code>, two newlines, <code>five</code> and a newline, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>5</code> followed by a newline.</li><li><code>001-word-count-us1-s4</code> — <strong>Given</strong> the input <code>alpha beta</code> with no final newline, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>2</code> followed by a newline.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<h3>001-word-count-us1-s1</h3>
+<p>Measures scenario s1: empty standard input gives exactly <code>0\n</code> with exit code 0 (FR-001).</p>
+<pre><code>import os, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+r = subprocess.run([sys.executable, ENTRY], input=b&quot;&quot;, capture_output=True)
+assert r.returncode == 0, r.returncode
+assert r.stdout == b&quot;0\n&quot;, r.stdout</code></pre>
+<h3>001-word-count-us1-s2</h3>
+<p>Measures scenario s2: input of only spaces, tabs and line breaks gives exactly <code>0\n</code> (FR-002).</p>
+<pre><code>import os, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+r = subprocess.run([sys.executable, ENTRY], input=b&quot; \t \n\t\n  \n&quot;, capture_output=True)
+assert r.stdout == b&quot;0\n&quot;, r.stdout</code></pre>
+<h3>001-word-count-us1-s3</h3>
+<p>Measures scenario s3: multiple lines with repeated spaces and blank lines count as 5 words (FR-002).</p>
+<pre><code>import os, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+data = b&quot;one two\nthree  four\n\n\nfive\n&quot;
+r = subprocess.run([sys.executable, ENTRY], input=data, capture_output=True)
+assert r.stdout == b&quot;5\n&quot;, r.stdout</code></pre>
+<h3>001-word-count-us1-s4</h3>
+<p>Measures scenario s4: a final word with no trailing newline is still counted, giving <code>2\n</code> (FR-002, SC-001).</p>
+<pre><code>import os, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+r = subprocess.run([sys.executable, ENTRY], input=b&quot;alpha beta&quot;, capture_output=True)
+assert r.stdout == b&quot;2\n&quot;, r.stdout</code></pre>
+<h3>001-word-count-us1-fr001-utf8</h3>
+<p>Measures FR-001 and the Non-ASCII edge case: standard input is decoded as UTF-8, so multibyte letters and symbols count as word characters, and the output is a base-10 integer followed by LF with exit 0.</p>
+<pre><code>import os, re, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+data = &quot;café naïve ☕\n&quot;.encode(&quot;utf-8&quot;)
+r = subprocess.run([sys.executable, ENTRY], input=data, capture_output=True)
+assert r.returncode == 0, r.returncode
+assert re.fullmatch(rb&quot;[0-9]+\n&quot;, r.stdout), r.stdout
+assert r.stdout == b&quot;3\n&quot;, r.stdout</code></pre>
+<h3>001-word-count-us1-fr002-members</h3>
+<p>Measures FR-002 closed-set acceptance: vertical tab, form feed, carriage return, tab, line feed and space each separate words, so the input yields 7 words.</p>
+<pre><code>import os, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+data = b&quot;a\x0bb\x0cc\rd\te\nf g&quot;
+r = subprocess.run([sys.executable, ENTRY], input=data, capture_output=True)
+assert r.stdout == b&quot;7\n&quot;, r.stdout</code></pre>
+<h3>001-word-count-us1-fr002-nonmember</h3>
+<p>Measures FR-002 closed-set exclusion: a non-breaking space (U+00A0) is not in the whitespace set, so <code>a&lt;NBSP&gt;b</code> is one word, not two.</p>
+<pre><code>import os, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+data = &quot;a\u00a0b\n&quot;.encode(&quot;utf-8&quot;)
+r = subprocess.run([sys.executable, ENTRY], input=data, capture_output=True)
+assert r.stdout == b&quot;1\n&quot;, r.stdout</code></pre>
+<h3>001-word-count-us1-fr003-invalid-utf8</h3>
+<p>Measures FR-003 and the invalid-UTF-8 edge case: a byte that is not valid UTF-8 exits 3 with empty standard output.</p>
+<pre><code>import os, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+r = subprocess.run([sys.executable, ENTRY], input=b&quot;one \xff two\n&quot;, capture_output=True)
+assert r.returncode == 3, r.returncode
+assert r.stdout == b&quot;&quot;, r.stdout</code></pre>
+<h3>001-word-count-us1-fr004-argument</h3>
+<p>Measures FR-004: any command-line argument exits 2 with empty standard output, even when valid input is supplied.</p>
+<pre><code>import os, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+r = subprocess.run([sys.executable, ENTRY, &quot;extra&quot;], input=b&quot;one two\n&quot;, capture_output=True)
+assert r.returncode == 2, r.returncode
+assert r.stdout == b&quot;&quot;, r.stdout</code></pre>
+<h3>001-word-count-us1-sc001-final-newline</h3>
+<p>Measures SC-001: the count for the same words is identical with and without a final newline.</p>
+<pre><code>import os, subprocess, sys
+
+ENTRY = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(ENTRY), &quot;wordcount.py missing at application root&quot;
+
+with_nl = subprocess.run([sys.executable, ENTRY], input=b&quot;one two\nthree\n&quot;, capture_output=True)
+no_nl = subprocess.run([sys.executable, ENTRY], input=b&quot;one two\nthree&quot;, capture_output=True)
+assert with_nl.stdout == b&quot;3\n&quot;, with_nl.stdout
+assert no_nl.stdout == with_nl.stdout, (with_nl.stdout, no_nl.stdout)</code></pre></article>
+</main>
+</body>
+</html>

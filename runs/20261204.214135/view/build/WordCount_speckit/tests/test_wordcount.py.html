@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount_speckit/tests/test_wordcount.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount_speckit/tests/test_wordcount.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/WordCount_speckit/tests/test_wordcount.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Behavioural tests for wordcount.py.
+
+Each test runs the real entry point in a child interpreter, feeds it standard
+input, and reads back the exit status and the exact standard output bytes.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+APP_ROOT = Path(__file__).resolve().parent.parent
+ENTRY = APP_ROOT / &quot;wordcount.py&quot;
+
+
+def run_wordcount(data: bytes, args: list[str] | None = None) -&gt; tuple[int, bytes]:
+    &quot;&quot;&quot;Run the tool with ``data`` on standard input; return (exit_code, stdout).&quot;&quot;&quot;
+    result = subprocess.run(
+        [sys.executable, str(ENTRY), *(args or [])],
+        input=data,
+        capture_output=True,
+        cwd=APP_ROOT,
+        env={**os.environ, &quot;PYTHONDONTWRITEBYTECODE&quot;: &quot;1&quot;},
+        check=False,
+    )
+    return result.returncode, result.stdout
+
+
+def test_entry_point_exists_at_application_root() -&gt; None:
+    assert ENTRY.is_file()
+
+
+# --- User Story 1 acceptance scenarios (FR-001, FR-002) ---------------------
+
+def test_empty_input_counts_zero_with_exit_zero() -&gt; None:
+    code, out = run_wordcount(b&quot;&quot;)
+    assert code == 0
+    assert out == b&quot;0\n&quot;
+
+
+def test_only_spaces_tabs_and_line_breaks_counts_zero() -&gt; None:
+    code, out = run_wordcount(b&quot; \t \n\t\n  \n&quot;)
+    assert code == 0
+    assert out == b&quot;0\n&quot;
+
+
+def test_repeated_spaces_and_blank_lines_are_separators() -&gt; None:
+    code, out = run_wordcount(b&quot;one two\nthree  four\n\n\nfive\n&quot;)
+    assert code == 0
+    assert out == b&quot;5\n&quot;
+
+
+def test_final_word_without_trailing_newline_is_counted() -&gt; None:
+    code, out = run_wordcount(b&quot;alpha beta&quot;)
+    assert code == 0
+    assert out == b&quot;2\n&quot;
+
+
+# --- Functional requirements -------------------------------------------------
+
+def test_output_is_base_ten_integer_followed_by_lf() -&gt; None:
+    code, out = run_wordcount(&quot;café naïve ☕\n&quot;.encode(&quot;utf-8&quot;))
+    assert code == 0
+    assert out == b&quot;3\n&quot;
+
+
+def test_non_ascii_letters_are_word_characters() -&gt; None:
+    code, out = run_wordcount(&quot;naïve&quot;.encode(&quot;utf-8&quot;) + b&quot; &quot; + &quot;日本語&quot;.encode(&quot;utf-8&quot;))
+    assert code == 0
+    assert out == b&quot;2\n&quot;
+
+
+@pytest.mark.parametrize(
+    &quot;separator&quot;,
+    [b&quot; &quot;, b&quot;\t&quot;, b&quot;\n&quot;, b&quot;\r&quot;, b&quot;\x0b&quot;, b&quot;\x0c&quot;],
+    ids=[&quot;space&quot;, &quot;tab&quot;, &quot;lf&quot;, &quot;cr&quot;, &quot;vt&quot;, &quot;ff&quot;],
+)
+def test_each_whitespace_member_separates_words(separator: bytes) -&gt; None:
+    code, out = run_wordcount(b&quot;a&quot; + separator + b&quot;b&quot;)
+    assert code == 0
+    assert out == b&quot;2\n&quot;
+
+
+def test_all_whitespace_members_together_yield_seven_words() -&gt; None:
+    code, out = run_wordcount(b&quot;a\x0bb\x0cc\rd\te\nf g&quot;)
+    assert code == 0
+    assert out == b&quot;7\n&quot;
+
+
+def test_non_breaking_space_is_not_a_separator() -&gt; None:
+    code, out = run_wordcount(&quot;a b\n&quot;.encode(&quot;utf-8&quot;))
+    assert code == 0
+    assert out == b&quot;1\n&quot;
+
+
+def test_single_word_without_whitespace_counts_one() -&gt; None:
+    code, out = run_wordcount(b&quot;word&quot;)
+    assert code == 0
+    assert out == b&quot;1\n&quot;
+
+
+def test_leading_and_trailing_whitespace_does_not_add_words() -&gt; None:
+    code, out = run_wordcount(b&quot;  \t one two three \n\n&quot;)
+    assert code == 0
+    assert out == b&quot;3\n&quot;
+
+
+def test_many_words_are_counted_exactly() -&gt; None:
+    count = 10_000
+    code, out = run_wordcount(b&quot; &quot;.join([b&quot;w&quot;] * count) + b&quot;\n&quot;)
+    assert code == 0
+    assert out == f&quot;{count}\n&quot;.encode()
+
+
+def test_invalid_utf8_exits_three_with_empty_stdout() -&gt; None:
+    code, out = run_wordcount(b&quot;one \xff two\n&quot;)
+    assert code == 3
+    assert out == b&quot;&quot;
+
+
+def test_truncated_multibyte_sequence_exits_three() -&gt; None:
+    code, out = run_wordcount(&quot;café&quot;.encode(&quot;utf-8&quot;)[:-1])
+    assert code == 3
+    assert out == b&quot;&quot;
+
+
+def test_any_argument_exits_two_with_empty_stdout() -&gt; None:
+    code, out = run_wordcount(b&quot;one two\n&quot;, args=[&quot;extra&quot;])
+    assert code == 2
+    assert out == b&quot;&quot;
+
+
+def test_flag_argument_exits_two() -&gt; None:
+    code, out = run_wordcount(b&quot;one two\n&quot;, args=[&quot;-h&quot;])
+    assert code == 2
+    assert out == b&quot;&quot;
+
+
+# --- Success criteria --------------------------------------------------------
+
+def test_count_is_identical_with_and_without_final_newline() -&gt; None:
+    code_with, out_with = run_wordcount(b&quot;one two\nthree\n&quot;)
+    code_without, out_without = run_wordcount(b&quot;one two\nthree&quot;)
+    assert code_with == 0
+    assert code_without == 0
+    assert out_with == b&quot;3\n&quot;
+    assert out_without == out_with
+</pre></article>
+</main>
+</body>
+</html>

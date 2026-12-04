@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount_speckit/wordcount.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount_speckit/wordcount.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/WordCount_speckit/wordcount.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Count the words on standard input.
+
+Usage: python wordcount.py &lt; input
+
+Reads all of standard input as UTF-8 and writes the number of words as a
+base-10 integer followed by a line feed. A word is a maximal run of characters
+none of which is whitespace, where whitespace is limited to space, tab, line
+feed, carriage return, vertical tab and form feed.
+
+Exit codes:
+    0  success
+    2  a command-line argument was supplied
+    3  standard input is not valid UTF-8
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import re
+import sys
+
+EXIT_OK = 0
+EXIT_ARGUMENT = 2
+EXIT_INVALID_UTF8 = 3
+
+# Only these six characters separate words. str.split() is deliberately not
+# used because it also treats Unicode spaces such as U+00A0 as separators.
+_WORD_PATTERN = re.compile(r&quot;[^ \t\n\r\v\f]+&quot;)
+
+
+def count_words(text: str) -&gt; int:
+    &quot;&quot;&quot;Return the number of words in ``text``.&quot;&quot;&quot;
+    return len(_WORD_PATTERN.findall(text))
+
+
+def main(argv: list[str], stdin_bytes: bytes) -&gt; tuple[int, str]:
+    &quot;&quot;&quot;Run the tool logic and return ``(exit_code, stdout_text)``.
+
+    Diagnostics are written to standard error by the caller ``run``; this
+    function only decides the result.
+    &quot;&quot;&quot;
+    if argv:
+        return EXIT_ARGUMENT, &quot;&quot;
+    try:
+        text = stdin_bytes.decode(&quot;utf-8&quot;)
+    except UnicodeDecodeError:
+        return EXIT_INVALID_UTF8, &quot;&quot;
+    return EXIT_OK, f&quot;{count_words(text)}\n&quot;
+
+
+def run() -&gt; int:
+    &quot;&quot;&quot;Entry point: read the process arguments and standard input.&quot;&quot;&quot;
+    argv = sys.argv[1:]
+    if argv:
+        print(&quot;usage: python wordcount.py (takes no arguments)&quot;, file=sys.stderr)
+        return EXIT_ARGUMENT
+
+    stdin_bytes = sys.stdin.buffer.read()
+    code, output = main(argv, stdin_bytes)
+    if code == EXIT_INVALID_UTF8:
+        print(&quot;error: standard input is not valid UTF-8&quot;, file=sys.stderr)
+        return code
+    sys.stdout.write(output)
+    sys.stdout.flush()
+    return code
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(run())
+</pre></article>
+</main>
+</body>
+</html>

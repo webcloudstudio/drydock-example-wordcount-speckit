@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount_speckit/SPECKIT.json</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount_speckit/SPECKIT.json</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/WordCount_speckit/SPECKIT.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 1,
+  &quot;format&quot;: &quot;spec-kit&quot;,
+  &quot;root&quot;: &quot;/home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261204.214135/speckit&quot;,
+  &quot;code&quot;: null,
+  &quot;pinned_at&quot;: &quot;2026-12-04T21:41:53+00:00&quot;,
+  &quot;digests&quot;: {
+    &quot;.specify/memory/constitution.md&quot;: &quot;e59040e288dc89867383cb2c8f4851259cd89ae20197f3c36543d7b20ed87740&quot;,
+    &quot;specs/001-word-count/spec.md&quot;: &quot;94e3da8b34918f9d0e7f690fa658155b4c504b427f941af199e8e47f90da1e1d&quot;
+  },
+  &quot;stack&quot;: {
+    &quot;language&quot;: &quot;python&quot;,
+    &quot;storage&quot;: &quot;none&quot;,
+    &quot;source&quot;: &quot;.specify/memory/constitution.md&quot;
+  },
+  &quot;features&quot;: [
+    {
+      &quot;id&quot;: &quot;001-word-count&quot;,
+      &quot;directory&quot;: &quot;001-word-count&quot;,
+      &quot;files&quot;: [
+        &quot;specs/001-word-count/spec.md&quot;
+      ],
+      &quot;stories&quot;: [
+        {
+          &quot;number&quot;: 1,
+          &quot;title&quot;: &quot;Count the words on standard input&quot;,
+          &quot;priority&quot;: &quot;P1&quot;
+        }
+      ],
+      &quot;tasks&quot;: [],
+      &quot;prerequisites&quot;: []
+    }
+  ],
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;001-word-count-us1&quot;,
+      &quot;kind&quot;: &quot;story&quot;,
+      &quot;feature&quot;: &quot;001-word-count&quot;,
+      &quot;story&quot;: 1,
+      &quot;implements&quot;: &quot;speckit/001-word-count-us1.md&quot;,
+      &quot;context&quot;: [
+        &quot;specs/001-word-count/spec.md&quot;,
+        &quot;.specify/memory/constitution.md&quot;
+      ],
+      &quot;source_tasks&quot;: [],
+      &quot;depends&quot;: []
+    }
+  ],
+  &quot;ledger&quot;: {
+    &quot;001-word-count&quot;: {
+      &quot;provides&quot;: [],
+      &quot;consumes&quot;: [],
+      &quot;routes&quot;: [],
+      &quot;description&quot;: &quot;Feature Specification: Word Count&quot;,
+      &quot;existing&quot;: {},
+      &quot;source&quot;: &quot;unresolved&quot;
+    }
+  },
+  &quot;obligations&quot;: [
+    {
+      &quot;obligation&quot;: &quot;001-word-count/FR-001&quot;,
+      &quot;source&quot;: &quot;specs/001-word-count/spec.md&quot;,
+      &quot;text&quot;: &quot;`python wordcount.py` reads all of standard input as UTF-8 and writes the number of words as a base-10 integer followed by LF. The exit code is 0.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-word-count-us1#001-word-count-us1-s1&quot;,
+        &quot;001-word-count-us1#001-word-count-us1-fr001-utf8&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-word-count-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-word-count/FR-002&quot;,
+      &quot;source&quot;: &quot;specs/001-word-count/spec.md&quot;,
+      &quot;text&quot;: &quot;A word is a maximal run of characters none of which is whitespace. Whitespace is space, tab, line feed, carriage return, vertical tab and form feed.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-word-count-us1#001-word-count-us1-s2&quot;,
+        &quot;001-word-count-us1#001-word-count-us1-s3&quot;,
+        &quot;001-word-count-us1#001-word-count-us1-s4&quot;,
+        &quot;001-word-count-us1#001-word-count-us1-fr002-members&quot;,
+        &quot;001-word-count-us1#001-word-count-us1-fr002-nonmember&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-word-count-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-word-count/FR-003&quot;,
+      &quot;source&quot;: &quot;specs/001-word-count/spec.md&quot;,
+      &quot;text&quot;: &quot;Input that is not valid UTF-8 exits 3 with empty standard output.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-word-count-us1#001-word-count-us1-fr003-invalid-utf8&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-word-count-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-word-count/FR-004&quot;,
+      &quot;source&quot;: &quot;specs/001-word-count/spec.md&quot;,
+      &quot;text&quot;: &quot;Any command-line argument exits 2 with empty standard output. Diagnostics go to standard error.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-word-count-us1#001-word-count-us1-fr004-argument&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-word-count-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-word-count/SC-001&quot;,
+      &quot;source&quot;: &quot;specs/001-word-count/spec.md&quot;,
+      &quot;text&quot;: &quot;The count is identical whether or not the input ends with a newline.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-word-count-us1#001-word-count-us1-s4&quot;,
+        &quot;001-word-count-us1#001-word-count-us1-sc001-final-newline&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-word-count-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-word-count/US1-S1&quot;,
+      &quot;source&quot;: &quot;specs/001-word-count/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** empty standard input, **When** the user runs `python wordcount.py`, **Then** standard output is exactly `0` followed by a newline and the exit code is 0.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-word-count-us1#001-word-count-us1-s1&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-word-count-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-word-count/US1-S2&quot;,
+      &quot;source&quot;: &quot;specs/001-word-count/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** standard input holding only spaces, tabs and line breaks, **When** the user runs `python wordcount.py`, **Then** standard output is exactly `0` followed by a newline.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-word-count-us1#001-word-count-us1-s2&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-word-count-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-word-count/US1-S3&quot;,
+      &quot;source&quot;: &quot;specs/001-word-count/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** the input `one two`, a newline, `three  four`, two newlines, `five` and a newline, **When** the user runs `python wordcount.py`, **Then** standard output is exactly `5` followed by a newline.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-word-count-us1#001-word-count-us1-s3&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-word-count-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-word-count/US1-S4&quot;,
+      &quot;source&quot;: &quot;specs/001-word-count/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** the input `alpha beta` with no final newline, **When** the user runs `python wordcount.py`, **Then** standard output is exactly `2` followed by a newline.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-word-count-us1#001-word-count-us1-s4&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-word-count-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    }
+  ],
+  &quot;questions&quot;: [],
+  &quot;revision_binding&quot;: {
+    &quot;source_id&quot;: &quot;e13abca939201b57c00584417fd1d6ce677799eee688f5a034cb53f89a689699&quot;,
+    &quot;shared&quot;: &quot;44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a&quot;,
+    &quot;owners&quot;: [
+      {
+        &quot;node&quot;: &quot;001-word-count-us1&quot;,
+        &quot;path&quot;: &quot;blueprint/speckit/001-word-count-us1.md&quot;,
+        &quot;identity&quot;: &quot;28fe4993-cc53-4c31-be1a-34302e37f6c2&quot;,
+        &quot;revision&quot;: 1,
+        &quot;fingerprint&quot;: &quot;9d53f236744dd4b122de2bf82370668f65b9af221c74389c5b5c009cd663bccb&quot;,
+        &quot;artifact&quot;: &quot;bc420d23c1f97d24a53ac59291c4d2ccff2a81b29858f2cfd24346aab1ba0aa9&quot;
+      }
+    ],
+    &quot;raw_id&quot;: &quot;3d40b295c136e5551f995996102188f5eda4601516f57670b7b806dda0060bd7&quot;
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

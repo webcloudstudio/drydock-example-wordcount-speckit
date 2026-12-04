@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261204.214301.591Z_wordcount_speckit_score-release_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261204.214301.591Z_wordcount_speckit_score-release_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261204.214301.591Z_wordcount_speckit_score-release_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>I&#x27;ll start by reading the source and spec so the probes are grounded in what the tree actually contains.The spec file named in the criteria isn&#x27;t in the tree, so I&#x27;ll grade from the criterion text and the docstring. Next I&#x27;ll write the probes under `.drydock-probe` and run them against `wordcount.py`.Behavior matches the criteria. Command substitution strips the trailing newline, so I&#x27;ll check the exact bytes of stdout for the success and error cases.```json
+{
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;001-word-count/FR-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Piping input into `python3 -I wordcount.py` printed the word count as base-10 followed by a single LF and exited 0, including for input without a trailing newline.&quot;,
+      &quot;evidence&quot;: [&quot;wordcount.py:run reads sys.stdin.buffer and writes f\&quot;{count}\\n\&quot; with EXIT_OK=0&quot;, &quot;probe: &#x27;hello world\\n&#x27; -&gt; stdout bytes &#x27;2\\n&#x27;, rc=0&quot;, &quot;probe: &#x27;hello world&#x27; (no LF) -&gt; stdout &#x27;2\\n&#x27;, rc=0&quot;, &quot;probe: &#x27;h\\xc3\\xa9llo w\\xc3\\xb6rld&#x27; (UTF-8) -&gt; 2, rc=0&quot;, &quot;probe: 1,000,000-word-ish 500000-word input -&gt; 500000, rc=0&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;001-word-count/FR-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Words are maximal runs of non-whitespace where only the six listed characters separate words; NBSP and ideographic space did not split words.&quot;,
+      &quot;evidence&quot;: [&quot;wordcount.py:_WORD_PATTERN = re.compile(r\&quot;[^ \\t\\n\\r\\v\\f]+\&quot;) with a comment that str.split() is deliberately avoided&quot;, &quot;probe: &#x27;a b\\tc\\nd\\re\\vf\\fg&#x27; (all six separators) -&gt; 7, rc=0&quot;, &quot;probe: &#x27;a\\xc2\\xa0b&#x27; (U+00A0) -&gt; 1&quot;, &quot;probe: &#x27;a\\xe3\\x80\\x80b&#x27; (U+3000) -&gt; 1&quot;, &quot;probe: &#x27; \\t\\n\\r\\v\\f &#x27; -&gt; 0, rc=0&quot;, &quot;probe: &#x27;a\\x00b c&#x27; (NUL not a separator) -&gt; 2&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;001-word-count/FR-003&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Invalid UTF-8 input exited 3 with zero bytes on standard output in every invalid case tried.&quot;,
+      &quot;evidence&quot;: [&quot;wordcount.py:main returns (EXIT_INVALID_UTF8, \&quot;\&quot;) on UnicodeDecodeError; run() returns that code without writing stdout&quot;, &quot;probe: b&#x27;ab\\xff cd&#x27; -&gt; rc=3, stdout 0 bytes&quot;, &quot;probe: truncated sequence b&#x27;ab\\xe2\\x82&#x27; -&gt; rc=3, stdout 0 bytes&quot;, &quot;probe: surrogate b&#x27;ab\\xed\\xa0\\x80&#x27; -&gt; rc=3, stdout 0 bytes&quot;, &quot;probe: stderr carried a diagnostic (40 bytes)&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;001-word-count/FR-004&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Any argument, including an empty string, a flag, or a word, exited 2 with zero bytes on stdout and a diagnostic on stderr.&quot;,
+      &quot;evidence&quot;: [&quot;wordcount.py:run checks sys.argv[1:] first and prints usage to sys.stderr with EXIT_ARGUMENT=2&quot;, &quot;probe: `wordcount.py foo` -&gt; rc=2, stdout 0 bytes, stderr 47 bytes&quot;, &quot;probe: `wordcount.py &#x27;&#x27;` -&gt; rc=2, stdout 0 bytes, stderr 47 bytes&quot;, &quot;probe: `wordcount.py -h` -&gt; rc=2, stdout 0 bytes, stderr 47 bytes&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;001-word-count/SC-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The count was identical with and without a trailing newline for every pair tried.&quot;,
+      &quot;evidence&quot;: [&quot;probe: &#x27;hello world\\n&#x27; -&gt; 2 and &#x27;hello world&#x27; -&gt; 2&quot;, &quot;probe: &#x27;a b&#x27; -&gt; 2 and &#x27;a b\\n&#x27; -&gt; 2 (od -c confirmed byte-identical &#x27;2\\n&#x27; output)&quot;, &quot;wordcount.py: trailing LF is whitespace and cannot create or remove a word under the regex&quot;]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;The spec the criteria cite (specs/001-word-count/spec.md) is not present in the build tree, so the criteria can only be traced to the docstring; commit the spec alongside the code so the sea trials are traceable to a file.&quot;,
+    &quot;Pin the FR-002 whitespace set and the NBSP/U+3000 non-separation in tests/test_wordcount.py so a future change to str.split() or the regex is caught by the governed gate rather than by review.&quot;
+  ]
+}
+```</pre></article>
+</main>
+</body>
+</html>

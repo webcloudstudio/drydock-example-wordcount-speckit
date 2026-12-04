@@ -1,0 +1,101 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-12-04T21:43:21+00:00",
+  "target": "WordCount_speckit",
+  "verdict": "PASSED",
+  "verdict_line": "WordCount_speckit: PASSED \u2014 5 of 5",
+  "statement": "WordCount_speckit: PASSED \u2014 5 of 5\n\n  001-word-count/FR-001  MET       wordcount.py:run reads sys.stdin.buffer and writes f\"{count}\\n\" with EXIT_OK=0; probe: 'hello world\\n' -> stdout bytes '2\\n', rc=0; probe: 'hello world' (no LF) -> stdout '2\\n', rc=0; probe: 'h\\xc3\\xa9llo w\\xc3\\xb6rld' (UTF-8) -> 2, rc=0; probe: 1,000,000-word-ish 500000-word input -> 500000, rc=0\n  001-word-count/FR-002  MET       wordcount.py:_WORD_PATTERN = re.compile(r\"[^ \\t\\n\\r\\v\\f]+\") with a comment that str.split() is deliberately avoided; probe: 'a b\\tc\\nd\\re\\vf\\fg' (all six separators) -> 7, rc=0; probe: 'a\\xc2\\xa0b' (U+00A0) -> 1; probe: 'a\\xe3\\x80\\x80b' (U+3000) -> 1; probe: ' \\t\\n\\r\\v\\f ' -> 0, rc=0; probe: 'a\\x00b c' (NUL not a separator) -> 2\n  001-word-count/FR-003  MET       wordcount.py:main returns (EXIT_INVALID_UTF8, \"\") on UnicodeDecodeError; run() returns that code without writing stdout; probe: b'ab\\xff cd' -> rc=3, stdout 0 bytes; probe: truncated sequence b'ab\\xe2\\x82' -> rc=3, stdout 0 bytes; probe: surrogate b'ab\\xed\\xa0\\x80' -> rc=3, stdout 0 bytes; probe: stderr carried a diagnostic (40 bytes)\n  001-word-count/FR-004  MET       wordcount.py:run checks sys.argv[1:] first and prints usage to sys.stderr with EXIT_ARGUMENT=2; probe: `wordcount.py foo` -> rc=2, stdout 0 bytes, stderr 47 bytes; probe: `wordcount.py ''` -> rc=2, stdout 0 bytes, stderr 47 bytes; probe: `wordcount.py -h` -> rc=2, stdout 0 bytes, stderr 47 bytes\n  001-word-count/SC-001  MET       probe: 'hello world\\n' -> 2 and 'hello world' -> 2; probe: 'a b' -> 2 and 'a b\\n' -> 2 (od -c confirmed byte-identical '2\\n' output); wordcount.py: trailing LF is whitespace and cannot create or remove a word under the regex",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "python3",
+      "/home/barlo/projects/drydock/uat/WordCount_speckit/grader/baseline.py",
+      "."
+    ],
+    "return_code": 0,
+    "duration_ms": 154,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "aa65fa0e6b62c510",
+    "stdout": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "001-word-count/FR-001",
+      "verdict": "MET",
+      "rationale": "Piping input into `python3 -I wordcount.py` printed the word count as base-10 followed by a single LF and exited 0, including for input without a trailing newline.",
+      "evidence": [
+        "wordcount.py:run reads sys.stdin.buffer and writes f\"{count}\\n\" with EXIT_OK=0",
+        "probe: 'hello world\\n' -> stdout bytes '2\\n', rc=0",
+        "probe: 'hello world' (no LF) -> stdout '2\\n', rc=0",
+        "probe: 'h\\xc3\\xa9llo w\\xc3\\xb6rld' (UTF-8) -> 2, rc=0",
+        "probe: 1,000,000-word-ish 500000-word input -> 500000, rc=0"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/FR-002",
+      "verdict": "MET",
+      "rationale": "Words are maximal runs of non-whitespace where only the six listed characters separate words; NBSP and ideographic space did not split words.",
+      "evidence": [
+        "wordcount.py:_WORD_PATTERN = re.compile(r\"[^ \\t\\n\\r\\v\\f]+\") with a comment that str.split() is deliberately avoided",
+        "probe: 'a b\\tc\\nd\\re\\vf\\fg' (all six separators) -> 7, rc=0",
+        "probe: 'a\\xc2\\xa0b' (U+00A0) -> 1",
+        "probe: 'a\\xe3\\x80\\x80b' (U+3000) -> 1",
+        "probe: ' \\t\\n\\r\\v\\f ' -> 0, rc=0",
+        "probe: 'a\\x00b c' (NUL not a separator) -> 2"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/FR-003",
+      "verdict": "MET",
+      "rationale": "Invalid UTF-8 input exited 3 with zero bytes on standard output in every invalid case tried.",
+      "evidence": [
+        "wordcount.py:main returns (EXIT_INVALID_UTF8, \"\") on UnicodeDecodeError; run() returns that code without writing stdout",
+        "probe: b'ab\\xff cd' -> rc=3, stdout 0 bytes",
+        "probe: truncated sequence b'ab\\xe2\\x82' -> rc=3, stdout 0 bytes",
+        "probe: surrogate b'ab\\xed\\xa0\\x80' -> rc=3, stdout 0 bytes",
+        "probe: stderr carried a diagnostic (40 bytes)"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/FR-004",
+      "verdict": "MET",
+      "rationale": "Any argument, including an empty string, a flag, or a word, exited 2 with zero bytes on stdout and a diagnostic on stderr.",
+      "evidence": [
+        "wordcount.py:run checks sys.argv[1:] first and prints usage to sys.stderr with EXIT_ARGUMENT=2",
+        "probe: `wordcount.py foo` -> rc=2, stdout 0 bytes, stderr 47 bytes",
+        "probe: `wordcount.py ''` -> rc=2, stdout 0 bytes, stderr 47 bytes",
+        "probe: `wordcount.py -h` -> rc=2, stdout 0 bytes, stderr 47 bytes"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/SC-001",
+      "verdict": "MET",
+      "rationale": "The count was identical with and without a trailing newline for every pair tried.",
+      "evidence": [
+        "probe: 'hello world\\n' -> 2 and 'hello world' -> 2",
+        "probe: 'a b' -> 2 and 'a b\\n' -> 2 (od -c confirmed byte-identical '2\\n' output)",
+        "wordcount.py: trailing LF is whitespace and cannot create or remove a word under the regex"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [],
+  "improvements": [
+    "The spec the criteria cite (specs/001-word-count/spec.md) is not present in the build tree, so the criteria can only be traced to the docstring; commit the spec alongside the code so the sea trials are traceable to a file.",
+    "Pin the FR-002 whitespace set and the NBSP/U+3000 non-separation in tests/test_wordcount.py so a future change to str.split() or the regex is caught by the governed gate rather than by review."
+  ],
+  "identities": {
+    "code": "d03eea13b5ffd4f00a385fff8f95490971d28efc",
+    "sea_trials": "5d0fdff0c30b04f264081c966afcfa52220b6e9c21bf1164fd2773c26cd90988",
+    "blueprint": {}
+  },
+  "execution_id": "20261204.214301.591Z-2f00ee97"
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261204.214135.812Z_wordcount_speckit_speckit_claude.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261204.214135.812Z_wordcount_speckit_speckit_claude.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261204.214135.812Z_wordcount_speckit_speckit_claude.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>Agent for: Spec Kit acceptance authoring</h1>
+<p>You write acceptance criteria for one execution node of an application built from Spec Kit specifications. The sources below are authoritative. You do not see the application code and must not assume any behavior the sources do not state.</p>
+<h2>Rules</h2>
+<ul><li>Write one criterion for every source scenario listed in the Job, using exactly the id given.</li></ul>
+<p>Translate the Given/When/Then into an executable check; keep its meaning unchanged.</p>
+<ul><li>Add Drydock criteria for boundaries, error handling, dependencies and integration that the</li></ul>
+<p>sources imply. Their ids start with the node prefix and do not end in <code>-s&lt;number&gt;</code>. Never invent a product requirement; every added criterion cites the source requirement it measures (<code>FR-001</code>, <code>SC-002</code>, a scenario id) in its Intent.</p>
+<ul><li>Write at least one such added criterion for every node. It measures a boundary, error or</li></ul>
+<p>interaction that no scenario criterion measures. A copy of a scenario check, an import-only check or a constant assertion does not count.</p>
+<ul><li>When a requirement defines a closed set or an exhaustive definition (&quot;Whitespace is space,</li></ul>
+<p>tab and line feed&quot;, &quot;status is one of open or closed&quot;), measure both sides: one criterion shows a listed member is accepted, and another shows a plausible value outside the set (a non-breaking space, an unlisted status) is not treated as a member. Testing listed members alone passes a broader implementation the requirement excludes.</p>
+<ul><li>Take every interface name (command, option, route, module, function, table) from the interface</li></ul>
+<p>ledger or the sources. When neither names it, state that in the Intent and assert observable behavior only.</p>
+<ul><li>A foundation, polish or integration node still needs runnable criteria for the work it owns.</li><li>Each criterion runs from the application root with Python&#x27;s standard library plus the</li></ul>
+<p>application. It must fail when the behavior is absent and must not swallow its own assertion.</p>
+<ul><li>An exit status or empty output that the runtime itself produces when the application file is</li></ul>
+<p>missing does not show the behavior. Python exits 2 with empty standard output when it cannot open its script, which matches a usage-error exit 2. A criterion that runs an entry file first asserts that file exists (<code>assert os.path.isfile(&quot;&lt;entry file&gt;&quot;)</code>), then asserts the exit status.</p>
+<ul><li>A criterion that starts a process in another working directory (<code>cwd=</code> a temporary tree)</li></ul>
+<p>resolves the entry file at the application root first and passes that absolute path: <code>entry = os.path.abspath(&quot;&lt;entry file&gt;&quot;)</code>, <code>assert os.path.isfile(entry)</code>, then <code>subprocess.run([sys.executable, entry, ...], cwd=tmp)</code>. A relative application path resolves inside the new directory, where the file does not exist.</p>
+<ul><li>Relative path arguments resolve against the process&#x27;s working directory. Create the paths a</li></ul>
+<p>scenario names directly inside the directory passed as <code>cwd=</code>, and pass them by those relative names: create <code>root/a</code> and <code>root/b</code>, then <code>subprocess.run([sys.executable, entry, &quot;a&quot;, &quot;b&quot;], cwd=root)</code>. Never start the process in a parent of that directory (<code>os.path.dirname(root)</code>) or any other directory where the named paths do not exist. A scenario that runs &quot;from the directory that contains <code>a</code> and <code>b</code>&quot; means <code>cwd=</code> that directory.</p>
+<ul><li>When <code>DATABASE.md</code> is supplied and this node reads or writes stored data, add a</li></ul>
+<p><code>## Database Interface</code> section citing the operations it uses, one line each: <code>- `FEATURE-DOMAIN-001` — read: &lt;operation&gt; - supplies: `a`, `b` - returns: `c`</code>. Otherwise omit the section. A section that states no storage holds exactly one line, <code>- None — &lt;why&gt;.</code>, never prose.</p>
+<h2>Output</h2>
+<p>Return only Markdown in this form; no commentary before or after.</p>
+<h2>Programmatic Acceptance</h2>
+<h3>&lt;criterion-id&gt;</h3>
+<p>&lt;Intent: one sentence naming the source requirement or scenario it measures.&gt;</p>
+<pre><code>&lt;executable check&gt;</code></pre>
+<h2>Job</h2>
+<ul><li>Node: <code>001-word-count-us1</code> (story) — 001-word-count US1: Count the words on standard input</li><li>Criterion id prefix: <code>001-word-count-us1-</code></li><li>Source scenarios (one criterion each, with exactly this id):<ul><li><code>001-word-count-us1-s1</code>: <strong>Given</strong> empty standard input, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>0</code> followed by a newline and the exit code is 0.</li><li><code>001-word-count-us1-s2</code>: <strong>Given</strong> standard input holding only spaces, tabs and line breaks, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>0</code> followed by a newline.</li><li><code>001-word-count-us1-s3</code>: <strong>Given</strong> the input <code>one two</code>, a newline, <code>three  four</code>, two newlines, <code>five</code> and a newline, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>5</code> followed by a newline.</li><li><code>001-word-count-us1-s4</code>: <strong>Given</strong> the input <code>alpha beta</code> with no final newline, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>2</code> followed by a newline.</li></ul></li><li>Feature obligations (cite the id in the Intent of a criterion that covers it):<ul><li><code>FR-001</code>: <code>python wordcount.py</code> reads all of standard input as UTF-8 and writes the number of words as a base-10 integer followed by LF. The exit code is 0.</li><li><code>FR-002</code>: A word is a maximal run of characters none of which is whitespace. Whitespace is space, tab, line feed, carriage return, vertical tab and form feed.</li><li><code>FR-003</code>: Input that is not valid UTF-8 exits 3 with empty standard output.</li><li><code>FR-004</code>: Any command-line argument exits 2 with empty standard output. Diagnostics go to standard error.</li><li><code>SC-001</code>: The count is identical whether or not the input ends with a newline.</li></ul></li><li>Interface ledger (take every name from here; never guess one):</li></ul>
+<pre><code>{
+  &quot;provides&quot;: [],
+  &quot;consumes&quot;: [],
+  &quot;routes&quot;: [],
+  &quot;description&quot;: &quot;Feature Specification: Word Count&quot;,
+  &quot;existing&quot;: {},
+  &quot;source&quot;: &quot;unresolved&quot;
+}</code></pre>
+<h2>Sources</h2>
+<p>&lt;source path=&quot;specs/001-word-count/spec.md&quot;&gt;</p>
+<h1>Feature Specification: Word Count</h1>
+<p><strong>Feature Branch</strong>: <code>001-word-count</code> <strong>Created</strong>: 2026-12-02 <strong>Status</strong>: Draft</p>
+<h2>User Scenarios &amp; Testing</h2>
+<h3>User Story 1 - Count the words on standard input (Priority: P1)</h3>
+<p>A user pipes text into the tool and reads the number of words.</p>
+<p><strong>Acceptance Scenarios</strong>:</p>
+<ol><li><strong>Given</strong> empty standard input, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>0</code> followed by a newline and the exit code is 0.</li><li><strong>Given</strong> standard input holding only spaces, tabs and line breaks, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>0</code> followed by a newline.</li><li><strong>Given</strong> the input <code>one two</code>, a newline, <code>three  four</code>, two newlines, <code>five</code> and a newline, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>5</code> followed by a newline.</li><li><strong>Given</strong> the input <code>alpha beta</code> with no final newline, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>2</code> followed by a newline.</li></ol>
+<h3>Edge Cases</h3>
+<ul><li>Non-ASCII letters are part of words: <code>café naïve ☕</code> is three words.</li><li>Input that is not valid UTF-8 is rejected.</li></ul>
+<h2>Requirements</h2>
+<h3>Functional Requirements</h3>
+<ul><li><strong>FR-001</strong>: <code>python wordcount.py</code> reads all of standard input as UTF-8 and writes the number of words as a base-10 integer followed by LF. The exit code is 0.</li><li><strong>FR-002</strong>: A word is a maximal run of characters none of which is whitespace. Whitespace is space, tab, line feed, carriage return, vertical tab and form feed.</li><li><strong>FR-003</strong>: Input that is not valid UTF-8 exits 3 with empty standard output.</li><li><strong>FR-004</strong>: Any command-line argument exits 2 with empty standard output. Diagnostics go to standard error.</li></ul>
+<h2>Success Criteria</h2>
+<ul><li><strong>SC-001</strong>: The count is identical whether or not the input ends with a newline.</li></ul>
+<p>&lt;/source&gt;</p>
+<p>&lt;source path=&quot;.specify/memory/constitution.md&quot;&gt;</p>
+<h1>WordCount Constitution</h1>
+<h2>Core Principles</h2>
+<h3>I. Python Command-Line Tool</h3>
+<p>The application is written in Python 3.11 using only the standard library. It is a single command-line program, <code>wordcount.py</code>, at the application root.</p>
+<h3>II. Filter Behavior</h3>
+<p>Input comes from standard input; results go to standard output; diagnostics go to standard error. Output is exact and ends in a line feed.</p>
+<p><strong>Version</strong>: 1.0.0 | <strong>Ratified</strong>: 2026-12-02 &lt;/source&gt;</p></article>
+</main>
+</body>
+</html>
