@@ -1,0 +1,17 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Acceptance verification: WordCount_speckit  (2026-12-25T01:45:15+00:00)
+  PASS 8   FAIL 0   UNVERIFIED 0   (8 AC)
+  Recorded passing commit e13ae287b5af for Refit
+
+  ✓ PASS        ec4d4488-c60e-58a3-8eef-1ae965b2c95b  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        a7ce47b3-a322-53d3-ab44-67b46e21c1a7  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        edd8689b-a22d-5db0-a546-1194a7eb732f  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        b8c20eec-1d84-5465-b7a0-481a5021f40c  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        85cff7a2-ff53-588e-88d3-69c3a7a70aae  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        cb979a40-7e2d-52e1-9afd-a550769de0a1  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        47ceed4e-d4e2-5f78-918a-9a6cbcc14c53  001-word-count-us1  speckit/001-word-count-us1.md
+  ✓ PASS        d05c9b1f-32a6-56b0-918a-0ada9a2c1851  001-word-count-us1  speckit/001-word-count-us1.md
+
+Soundings: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/SOUNDINGS.md
+Target - committed project workspace git store

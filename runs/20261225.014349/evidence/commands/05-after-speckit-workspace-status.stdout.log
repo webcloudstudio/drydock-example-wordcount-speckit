@@ -1,0 +1,13 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status — workspace
+
+Target: WordCount_speckit
+   Phase:     Implement
+   State:     1 pending
+   Detail:    0 imported · 1 authored · metadata init
+   Plan:      1 pending
+   Next Step: drydock build WordCount_speckit  (frontier: 001-word-count US1: Count the words on standard input)
+   12-25:     ✓   drydock build status WordCount_speckit
+   12-25:     ✓   drydock speckit WordCount_speckit /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/speckit
+   12-25:     ✓   drydock init WordCount_speckit
+

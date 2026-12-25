@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount_speckit/tests/test_wordcount.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount_speckit/tests/test_wordcount.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/WordCount_speckit/tests/test_wordcount.py">Raw file</a></div></header>
+<article class="doc"><pre>import subprocess
+import sys
+from pathlib import Path
+
+
+ENTRY = Path(__file__).resolve().parents[1] / &quot;wordcount.py&quot;
+
+
+def run_cli(data: bytes, *arguments: str) -&gt; subprocess.CompletedProcess[bytes]:
+    return subprocess.run(
+        [sys.executable, str(ENTRY), *arguments],
+        input=data,
+        capture_output=True,
+        check=False,
+    )
+
+
+def test_empty_input_prints_zero_and_lf():
+    result = run_cli(b&quot;&quot;)
+    assert (result.stdout, result.returncode) == (b&quot;0\n&quot;, 0)
+
+
+def test_specified_whitespace_only_input_prints_zero():
+    result = run_cli(b&quot; \t\n\r\v\f&quot;)
+    assert (result.stdout, result.returncode) == (b&quot;0\n&quot;, 0)
+
+
+def test_multiple_words_across_lines_are_counted():
+    result = run_cli(b&quot;one two\nthree  four\n\nfive\n&quot;)
+    assert (result.stdout, result.returncode) == (b&quot;5\n&quot;, 0)
+
+
+def test_missing_final_newline_does_not_change_count():
+    result = run_cli(b&quot;alpha beta&quot;)
+    assert (result.stdout, result.returncode) == (b&quot;2\n&quot;, 0)
+
+
+def test_utf8_non_ascii_characters_are_word_content():
+    result = run_cli(&quot;café naïve ☕&quot;.encode(&quot;utf-8&quot;))
+    assert (result.stdout, result.returncode) == (b&quot;3\n&quot;, 0)
+
+
+def test_nonbreaking_space_is_not_a_separator():
+    result = run_cli(&quot;one\u00a0two&quot;.encode(&quot;utf-8&quot;))
+    assert (result.stdout, result.returncode) == (b&quot;1\n&quot;, 0)
+
+
+def test_invalid_utf8_returns_three_without_stdout():
+    result = run_cli(b&quot;\xff&quot;)
+    assert (result.stdout, result.returncode) == (b&quot;&quot;, 3)
+    assert result.stderr
+
+
+def test_argument_returns_two_without_stdout():
+    result = run_cli(b&quot;&quot;, &quot;unexpected&quot;)
+    assert (result.stdout, result.returncode) == (b&quot;&quot;, 2)
+    assert result.stderr
+</pre></article>
+</main>
+</body>
+</html>

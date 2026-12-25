@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount_speckit/evidence/score-release.json</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount_speckit/evidence/score-release.json</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount_speckit/evidence/score-release.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 5,
+  &quot;recorded_at&quot;: &quot;2026-12-25T01:45:49+00:00&quot;,
+  &quot;target&quot;: &quot;WordCount_speckit&quot;,
+  &quot;verdict&quot;: &quot;PASSED&quot;,
+  &quot;verdict_line&quot;: &quot;WordCount_speckit: PASSED \u2014 5 of 5&quot;,
+  &quot;statement&quot;: &quot;WordCount_speckit: PASSED \u2014 5 of 5\n\n  001-word-count/FR-001  MET       wordcount.py: main reads sys.stdin.buffer and decodes UTF-8; probe: input `one two\\nthree` produced `3\\n` with exit 0\n  001-word-count/FR-002  MET       wordcount.py: _WHITESPACE is ` \\t\\n\\r\\v\\f`; probe: six specified separators and a non-breaking space produced the expected count of 6\n  001-word-count/FR-003  MET       wordcount.py: main catches UnicodeDecodeError and returns 3; probe: invalid byte input returned exit 3 and empty stdout\n  001-word-count/FR-004  MET       wordcount.py: main checks arguments and writes the diagnostic to stderr; probe: `python3 wordcount.py extra` returned exit 2 and empty stdout\n  001-word-count/SC-001  MET       probe: `alpha beta` and `alpha beta\\n` both produced `2\\n`&quot;,
+  &quot;complete&quot;: true,
+  &quot;governed_gate&quot;: {
+    &quot;name&quot;: &quot;full&quot;,
+    &quot;outcome&quot;: &quot;PASS&quot;,
+    &quot;argv&quot;: [
+      &quot;python3&quot;,
+      &quot;/home/barlo/projects/drydock/uat/WordCount_speckit/grader/baseline.py&quot;,
+      &quot;.&quot;
+    ],
+    &quot;return_code&quot;: 0,
+    &quot;duration_ms&quot;: 103,
+    &quot;detail&quot;: &quot;&quot;,
+    &quot;timed_out&quot;: false,
+    &quot;build_identity&quot;: &quot;aa90dd93790b4e2d&quot;,
+    &quot;stdout&quot;: &quot;PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  &quot;criteria&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;001-word-count/FR-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The CLI reads UTF-8 input and prints a base-10 count followed by LF, exiting 0 for valid input.&quot;,
+      &quot;evidence&quot;: [
+        &quot;wordcount.py: main reads sys.stdin.buffer and decodes UTF-8&quot;,
+        &quot;probe: input `one two\\nthree` produced `3\\n` with exit 0&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-word-count/FR-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The counter treats exactly space, tab, LF, CR, VT, and FF as separators, leaving other whitespace characters inside words.&quot;,
+      &quot;evidence&quot;: [
+        &quot;wordcount.py: _WHITESPACE is ` \\t\\n\\r\\v\\f`&quot;,
+        &quot;probe: six specified separators and a non-breaking space produced the expected count of 6&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-word-count/FR-003&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Invalid UTF-8 input exits 3 with empty standard output.&quot;,
+      &quot;evidence&quot;: [
+        &quot;wordcount.py: main catches UnicodeDecodeError and returns 3&quot;,
+        &quot;probe: invalid byte input returned exit 3 and empty stdout&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-word-count/FR-004&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;An argument produces exit 2, empty standard output, and a diagnostic on standard error.&quot;,
+      &quot;evidence&quot;: [
+        &quot;wordcount.py: main checks arguments and writes the diagnostic to stderr&quot;,
+        &quot;probe: `python3 wordcount.py extra` returned exit 2 and empty stdout&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-word-count/SC-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The same two-word input counted as 2 with and without a final newline.&quot;,
+      &quot;evidence&quot;: [
+        &quot;probe: `alpha beta` and `alpha beta\\n` both produced `2\\n`&quot;
+      ]
+    }
+  ],
+  &quot;guardrail_ids&quot;: [],
+  &quot;observations&quot;: [],
+  &quot;blockers&quot;: [],
+  &quot;attestations&quot;: [],
+  &quot;kit_faults&quot;: [],
+  &quot;warnings&quot;: [],
+  &quot;improvements&quot;: [],
+  &quot;identities&quot;: {
+    &quot;code&quot;: &quot;e13ae287b5afbc71156ea925b5e2bba6a0ffe523&quot;,
+    &quot;sea_trials&quot;: &quot;a94c891ea5b07b55ffc9ab72b8b3cde9660546ab6f56d4a729b1d43bd7a9c828&quot;,
+    &quot;blueprint&quot;: {}
+  },
+  &quot;execution_id&quot;: &quot;20261225.014516.928Z-78b8cc7d&quot;
+}
+</pre></article>
+</main>
+</body>
+</html>

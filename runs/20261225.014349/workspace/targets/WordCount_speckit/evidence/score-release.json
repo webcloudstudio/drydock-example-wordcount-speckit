@@ -1,0 +1,84 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-12-25T01:45:49+00:00",
+  "target": "WordCount_speckit",
+  "verdict": "PASSED",
+  "verdict_line": "WordCount_speckit: PASSED \u2014 5 of 5",
+  "statement": "WordCount_speckit: PASSED \u2014 5 of 5\n\n  001-word-count/FR-001  MET       wordcount.py: main reads sys.stdin.buffer and decodes UTF-8; probe: input `one two\\nthree` produced `3\\n` with exit 0\n  001-word-count/FR-002  MET       wordcount.py: _WHITESPACE is ` \\t\\n\\r\\v\\f`; probe: six specified separators and a non-breaking space produced the expected count of 6\n  001-word-count/FR-003  MET       wordcount.py: main catches UnicodeDecodeError and returns 3; probe: invalid byte input returned exit 3 and empty stdout\n  001-word-count/FR-004  MET       wordcount.py: main checks arguments and writes the diagnostic to stderr; probe: `python3 wordcount.py extra` returned exit 2 and empty stdout\n  001-word-count/SC-001  MET       probe: `alpha beta` and `alpha beta\\n` both produced `2\\n`",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "python3",
+      "/home/barlo/projects/drydock/uat/WordCount_speckit/grader/baseline.py",
+      "."
+    ],
+    "return_code": 0,
+    "duration_ms": 103,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "aa90dd93790b4e2d",
+    "stdout": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "001-word-count/FR-001",
+      "verdict": "MET",
+      "rationale": "The CLI reads UTF-8 input and prints a base-10 count followed by LF, exiting 0 for valid input.",
+      "evidence": [
+        "wordcount.py: main reads sys.stdin.buffer and decodes UTF-8",
+        "probe: input `one two\\nthree` produced `3\\n` with exit 0"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/FR-002",
+      "verdict": "MET",
+      "rationale": "The counter treats exactly space, tab, LF, CR, VT, and FF as separators, leaving other whitespace characters inside words.",
+      "evidence": [
+        "wordcount.py: _WHITESPACE is ` \\t\\n\\r\\v\\f`",
+        "probe: six specified separators and a non-breaking space produced the expected count of 6"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/FR-003",
+      "verdict": "MET",
+      "rationale": "Invalid UTF-8 input exits 3 with empty standard output.",
+      "evidence": [
+        "wordcount.py: main catches UnicodeDecodeError and returns 3",
+        "probe: invalid byte input returned exit 3 and empty stdout"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/FR-004",
+      "verdict": "MET",
+      "rationale": "An argument produces exit 2, empty standard output, and a diagnostic on standard error.",
+      "evidence": [
+        "wordcount.py: main checks arguments and writes the diagnostic to stderr",
+        "probe: `python3 wordcount.py extra` returned exit 2 and empty stdout"
+      ]
+    },
+    {
+      "criterion_id": "001-word-count/SC-001",
+      "verdict": "MET",
+      "rationale": "The same two-word input counted as 2 with and without a final newline.",
+      "evidence": [
+        "probe: `alpha beta` and `alpha beta\\n` both produced `2\\n`"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [],
+  "improvements": [],
+  "identities": {
+    "code": "e13ae287b5afbc71156ea925b5e2bba6a0ffe523",
+    "sea_trials": "a94c891ea5b07b55ffc9ab72b8b3cde9660546ab6f56d4a729b1d43bd7a9c828",
+    "blueprint": {}
+  },
+  "execution_id": "20261225.014516.928Z-78b8cc7d"
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount_speckit/blueprint/speckit/001-word-count-us1.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount_speckit/blueprint/speckit/001-word-count-us1.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/WordCount_speckit/blueprint/speckit/001-word-count-us1.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 0ef9e9f7-618c-4f50-9565-bd1d6dca0674 drydock_core_id: 0ef9e9f7-618c-4f50-9565-bd1d6dca0674</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: e13abca939201b57c00584417fd1d6ce677799eee688f5a034cb53f89a689699 --&gt;</p>
+<h1>ACCEPTANCE: 001-word-count US1: Count the words on standard input</h1>
+<p>&lt;!-- Drydock-managed acceptance companion. Edit the original Spec Kit source. --&gt;</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Node</td><td><code>001-word-count-us1</code></td></tr><tr><td>Kind</td><td>story</td></tr><tr><td>Feature</td><td><code>001-word-count</code></td></tr></tbody></table></div>
+<h2>Sources</h2>
+<ul><li><code>specs/001-word-count/spec.md</code> sha256 <code>94e3da8b34918f9d</code></li><li><code>.specify/memory/constitution.md</code> sha256 <code>e59040e288dc8986</code></li></ul>
+<h2>Source Scenarios</h2>
+<ul><li><code>001-word-count-us1-s1</code> — <strong>Given</strong> empty standard input, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>0</code> followed by a newline and the exit code is 0.</li><li><code>001-word-count-us1-s2</code> — <strong>Given</strong> standard input holding only spaces, tabs and line breaks, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>0</code> followed by a newline.</li><li><code>001-word-count-us1-s3</code> — <strong>Given</strong> the input <code>one two</code>, a newline, <code>three  four</code>, two newlines, <code>five</code> and a newline, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>5</code> followed by a newline.</li><li><code>001-word-count-us1-s4</code> — <strong>Given</strong> the input <code>alpha beta</code> with no final newline, <strong>When</strong> the user runs <code>python wordcount.py</code>, <strong>Then</strong> standard output is exactly <code>2</code> followed by a newline.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<h3>001-word-count-us1-s1</h3>
+<p>Intent: Measures scenario <code>001-word-count-us1-s1</code> and FR-001: empty standard input prints exactly <code>0</code> and LF, then exits successfully.</p>
+<pre><code>import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run(
+    [sys.executable, entry],
+    input=b&quot;&quot;,
+    capture_output=True,
+)
+assert result.stdout == b&quot;0\n&quot;
+assert result.returncode == 0</code></pre>
+<h3>001-word-count-us1-s2</h3>
+<p>Intent: Measures scenario <code>001-word-count-us1-s2</code> and FR-002: input containing only the listed whitespace characters counts as zero words.</p>
+<pre><code>import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run(
+    [sys.executable, entry],
+    input=b&quot; \t\n\r\v\f&quot;,
+    capture_output=True,
+)
+assert result.stdout == b&quot;0\n&quot;</code></pre>
+<h3>001-word-count-us1-s3</h3>
+<p>Intent: Measures scenario <code>001-word-count-us1-s3</code> and FR-002: maximal runs separated by whitespace are counted as five words.</p>
+<pre><code>import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run(
+    [sys.executable, entry],
+    input=b&quot;one two\nthree  four\n\nfive\n&quot;,
+    capture_output=True,
+)
+assert result.stdout == b&quot;5\n&quot;</code></pre>
+<h3>001-word-count-us1-s4</h3>
+<p>Intent: Measures scenario <code>001-word-count-us1-s4</code> and SC-001: input without a final newline counts the same two words and prints LF.</p>
+<pre><code>import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run(
+    [sys.executable, entry],
+    input=b&quot;alpha beta&quot;,
+    capture_output=True,
+)
+assert result.stdout == b&quot;2\n&quot;</code></pre>
+<h3>001-word-count-us1-utf8</h3>
+<p>Intent: Measures FR-001 and the specification edge case that non-ASCII letters are part of words, while input is decoded as UTF-8.</p>
+<pre><code>import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run(
+    [sys.executable, entry],
+    input=&quot;café naïve ☕&quot;.encode(&quot;utf-8&quot;),
+    capture_output=True,
+)
+assert result.stdout == b&quot;3\n&quot;
+assert result.returncode == 0</code></pre>
+<h3>001-word-count-us1-non-whitespace</h3>
+<p>Intent: Measures FR-002&#x27;s closed whitespace set: a non-breaking space is not one of the listed separators and remains part of the same word.</p>
+<pre><code>import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run(
+    [sys.executable, entry],
+    input=&quot;one\u00a0two&quot;.encode(&quot;utf-8&quot;),
+    capture_output=True,
+)
+assert result.stdout == b&quot;1\n&quot;</code></pre>
+<h3>001-word-count-us1-invalid-utf8</h3>
+<p>Intent: Measures FR-003: invalid UTF-8 exits with status 3 and emits no standard output.</p>
+<pre><code>import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run(
+    [sys.executable, entry],
+    input=b&quot;\xff&quot;,
+    capture_output=True,
+)
+assert result.returncode == 3
+assert result.stdout == b&quot;&quot;</code></pre>
+<h3>001-word-count-us1-argument</h3>
+<p>Intent: Measures FR-004: a command-line argument exits with status 2, leaves standard output empty, and sends any diagnostic to standard error.</p>
+<pre><code>import os
+import subprocess
+import sys
+
+entry = os.path.abspath(&quot;wordcount.py&quot;)
+assert os.path.isfile(entry)
+result = subprocess.run(
+    [sys.executable, entry, &quot;unexpected&quot;],
+    input=b&quot;&quot;,
+    capture_output=True,
+)
+assert result.returncode == 2
+assert result.stdout == b&quot;&quot;</code></pre></article>
+</main>
+</body>
+</html>

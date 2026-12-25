@@ -1,0 +1,5 @@
+{"label": "INITIALIZED", "result": "pass", "at": "2026-12-25T01:43:49.067+00:00", "detail": "", "command": "drydock init WordCount_speckit", "attempts": 1}
+{"label": "BUILT", "result": "pass", "at": "2026-12-25T01:45:15.057+00:00", "detail": "", "command": "drydock build WordCount_speckit", "attempts": 1}
+{"label": "SCORE AC", "result": "pass", "at": "2026-12-25T01:45:16.617+00:00", "detail": "", "command": "drydock score ac WordCount_speckit", "attempts": 1}
+{"label": "SCORE RELEASE", "result": "pass", "at": "2026-12-25T01:45:49.227+00:00", "detail": "", "command": "drydock score release WordCount_speckit", "attempts": 1}
+{"state": "SCORE RELEASE", "result": "pass", "at": "2026-12-25T01:45:49.227+00:00", "attempts": 1}

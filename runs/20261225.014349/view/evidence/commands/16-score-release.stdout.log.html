@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/16-score-release.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/16-score-release.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/16-score-release.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-24 20:45:16 EST  Calling CODEX/gpt-6-luna (score release)...
+  Completed CODEX/gpt-6-luna (score release)  rc=0
+
+WordCount_speckit: PASSED — 5 of 5
+
+  001-word-count/FR-001  MET       wordcount.py: main reads sys.stdin.buffer and decodes UTF-8; probe: input `one two\nthree` produced `3\n` with exit 0
+  001-word-count/FR-002  MET       wordcount.py: _WHITESPACE is ` \t\n\r\v\f`; probe: six specified separators and a non-breaking space produced the expected count of 6
+  001-word-count/FR-003  MET       wordcount.py: main catches UnicodeDecodeError and returns 3; probe: invalid byte input returned exit 3 and empty stdout
+  001-word-count/FR-004  MET       wordcount.py: main checks arguments and writes the diagnostic to stderr; probe: `python3 wordcount.py extra` returned exit 2 and empty stdout
+  001-word-count/SC-001  MET       probe: `alpha beta` and `alpha beta\n` both produced `2\n`
+
+Scorecard: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/evidence/score-release.json
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

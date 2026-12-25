@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/console.log</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/console.log</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../evidence/console.log">Raw file</a></div></header>
+<article class="doc"><pre class="console full">
+<span class="c34">── DRYDOCK INIT WORDCOUNT_SPECKIT ────────────────────────────────────────────────── 20:43:49 ──</span>
+<span class="d">   drydock init WordCount_speckit
+</span><span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit
+<span class="d"> │ </span>  CREATED  METADATA.md
+<span class="d"> │ </span>  CREATED  QuarterDeck/console.yaml
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/.claude/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/.agents/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="c32">── DRYDOCK INIT WORDCOUNT_SPECKIT ───────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SPECKIT WORDCOUNT_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT_SPECKIT/RUNS/20261225.014349/SPECKIT ─ 20:43:49 ──</span>
+<span class="d">   drydock speckit WordCount_speckit /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/speckit
+</span><span class="d"> │ </span>speckit: authoring acceptance for 001-word-count-us1
+<span class="d"> │ </span>2026-12-24 20:43:49 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="d"> │ </span>Spec Kit integrated: 1 node(s), 1 acceptance file(s)
+<span class="d"> │ </span>  manifest:  /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/MANIFEST.md
+<span class="d"> │ </span>  index:     /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/SPECKIT.json
+<span class="d"> │ </span>  coverage:  /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/SPECKIT_COVERAGE.md
+<span class="c32">── DRYDOCK SPECKIT WORDCOUNT_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT_SPECKIT/RUNS/20261225.014349/SPECKIT ─ OK   19.2s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS WORDCOUNT_SPECKIT ────────────────────────────────────────── 20:44:08 ──</span>
+<span class="d">   drydock build status WordCount_speckit
+</span><span class="d"> │ </span>  <span class="d">· pending</span> story  001-word-count US1: Count the words on standard input  [001-word-count-us1]  &lt;- next
+<span class="d"> │ </span>Steps: 1 total — 0 done, 0 built (await verify), 0 in review, 1 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: block-1
+<span class="c32">── DRYDOCK BUILD STATUS WORDCOUNT_SPECKIT ───────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS WORDCOUNT_SPECKIT ──────────────────────────────────────────────── 20:44:08 ──</span>
+<span class="d">   drydock status WordCount_speckit --ready
+</span><span class="d"> │ </span>READY TO BUILD: WordCount_speckit  (frontier: block-1)
+<span class="c32">── DRYDOCK STATUS WORDCOUNT_SPECKIT ─────────────────────────────────── READY TO BUILD   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD WORDCOUNT_SPECKIT ───────────────────────────────────────────────── 20:44:08 ──</span>
+<span class="d">   drydock build WordCount_speckit --override --repair-attempts 6
+</span><span class="d"> │ </span>Build: WordCount_speckit
+<span class="d"> │ </span>scope: entire project
+<span class="d"> │ </span>frontier: 001-word-count-us1
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-1  name=&quot;Block 1 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=001-word-count-us1  &quot;001-word-count US1: Count the words on standard input&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261225.014419.493Z-7f6b3c92
+<span class="d"> │ </span>    status  8/8 checks passed
+<span class="d"> │ </span>      story=001-word-count-us1  8/8 checks passed
+<span class="d"> │ </span>        check=ec4d4488-c60e-58a3-8eef-1ae965b2c95b  PASS
+<span class="d"> │ </span>        check=a7ce47b3-a322-53d3-ab44-67b46e21c1a7  PASS
+<span class="d"> │ </span>        check=edd8689b-a22d-5db0-a546-1194a7eb732f  PASS
+<span class="d"> │ </span>        check=b8c20eec-1d84-5465-b7a0-481a5021f40c  PASS
+<span class="d"> │ </span>        check=85cff7a2-ff53-588e-88d3-69c3a7a70aae  PASS
+<span class="d"> │ </span>        check=cb979a40-7e2d-52e1-9afd-a550769de0a1  PASS
+<span class="d"> │ </span>        check=47ceed4e-d4e2-5f78-918a-9a6cbcc14c53  PASS
+<span class="d"> │ </span>        check=d05c9b1f-32a6-56b0-918a-0ada9a2c1851  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=001-word-count-us1  state=closed/implemented  execution=20261225.014419.493Z-7f6b3c92  elapsed=1m04s
+<span class="d"> │ </span>cleanup: removed 1 temporary build working copy
+<span class="d"> │ </span>
+<span class="d"> │ </span>result: 1 built, 0 failed, 0 unchanged
+<span class="d"> │ </span>elapsed: 1 minute 6 seconds
+<span class="d"> │ </span>time: agent 52s (1 calls) · checks 13s (4 runs, 32 checks) · other 1s
+<span class="c32">── DRYDOCK BUILD WORDCOUNT_SPECKIT ───────────────────────────────────────────── OK   1m 6.4s ──</span>
+
+<span class="c34">── DRYDOCK STATUS WORDCOUNT_SPECKIT [2] ──────────────────────────────────────────── 20:45:15 ──</span>
+<span class="d">   drydock status WordCount_speckit --ready
+</span><span class="d"> │ </span>NOT READY: WordCount_speckit  (no buildable frontier)
+<span class="c32">── DRYDOCK STATUS WORDCOUNT_SPECKIT [2] ──────────────────────────────────── NOT READY   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS WORDCOUNT_SPECKIT [3] ──────────────────────────────────────────── 20:45:15 ──</span>
+<span class="d">   drydock status WordCount_speckit --check
+</span><span class="d"> │ </span>INCOMPLETE: WordCount_speckit  (1 closed/implemented)
+<span class="c32">── DRYDOCK STATUS WORDCOUNT_SPECKIT [3] ─────────────────────────────────── INCOMPLETE   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS WORDCOUNT_SPECKIT [2] ────────────────────────────────────── 20:45:15 ──</span>
+<span class="d">   drydock build status WordCount_speckit
+</span><span class="d"> │ </span>Block: Build Block 1 · Service  [block-1]   — <span class="c32">✓ built</span> story 001-word-count US1: Count the words on standard input  [001-word-count-us1] — complete
+<span class="d"> │ </span>Steps: 1 total — 0 done, 1 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: (none)
+<span class="c32">── DRYDOCK BUILD STATUS WORDCOUNT_SPECKIT [2] ───────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── PYTHON3 /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT_SPECKIT/GRADER/BASELINE.PY . ─ 20:45:15 ──</span>
+<span class="d">   python3 /home/barlo/projects/drydock/uat/WordCount_speckit/grader/baseline.py .
+</span><span class="d"> │ </span>PASS B01
+<span class="d"> │ </span>PASS B02
+<span class="d"> │ </span>PASS B03
+<span class="d"> │ </span>PASS B04
+<span class="d"> │ </span>PASS B05
+<span class="d"> │ </span>PASS B06
+<span class="d"> │ </span>PASS B07
+<span class="d"> │ </span>PASS B08
+<span class="d"> │ </span>8 passed, 0 failed
+<span class="c32">── PYTHON3 /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT_SPECKIT/GRADER/BASELINE.PY . ─ OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE AC WORDCOUNT_SPECKIT ────────────────────────────────────────────── 20:45:15 ──</span>
+<span class="d">   drydock score ac WordCount_speckit
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Acceptance verification: WordCount_speckit  (2026-12-25T01:45:15+00:00)
+<span class="d"> │ </span>  PASS 8   FAIL 0   UNVERIFIED 0   (8 AC)
+<span class="d"> │ </span>  Recorded passing commit e13ae287b5af for Refit
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ✓ PASS        ec4d4488-c60e-58a3-8eef-1ae965b2c95b  001-word-count-us1  speckit/001-word-count-us1.md
+<span class="d"> │ </span>  ✓ PASS        a7ce47b3-a322-53d3-ab44-67b46e21c1a7  001-word-count-us1  speckit/001-word-count-us1.md
+<span class="d"> │ </span>  ✓ PASS        edd8689b-a22d-5db0-a546-1194a7eb732f  001-word-count-us1  speckit/001-word-count-us1.md
+<span class="d"> │ </span>  ✓ PASS        b8c20eec-1d84-5465-b7a0-481a5021f40c  001-word-count-us1  speckit/001-word-count-us1.md
+<span class="d"> │ </span>  ✓ PASS        85cff7a2-ff53-588e-88d3-69c3a7a70aae  001-word-count-us1  speckit/001-word-count-us1.md
+<span class="d"> │ </span>  ✓ PASS        cb979a40-7e2d-52e1-9afd-a550769de0a1  001-word-count-us1  speckit/001-word-count-us1.md
+<span class="d"> │ </span>  ✓ PASS        47ceed4e-d4e2-5f78-918a-9a6cbcc14c53  001-word-count-us1  speckit/001-word-count-us1.md
+<span class="d"> │ </span>  ✓ PASS        d05c9b1f-32a6-56b0-918a-0ada9a2c1851  001-word-count-us1  speckit/001-word-count-us1.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>Soundings: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/SOUNDINGS.md
+<span class="c32">── DRYDOCK SCORE AC WORDCOUNT_SPECKIT ───────────────────────────────────────────── OK   0.9s ──</span>
+
+<span class="c34">── DRYDOCK SCORE BUILD WORDCOUNT_SPECKIT ─────────────────────────────────────────── 20:45:16 ──</span>
+<span class="d">   drydock score build WordCount_speckit
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Build report: WordCount_speckit
+<span class="d"> │ </span>  evidence: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/evidence
+<span class="d"> │ </span>  usage:    /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/logs/llm.jsonl
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blueprint acceptance (last `score ac`): PASS 8  FAIL 0  UNVERIFIED 0  PREPASSED 0  (8 AC)
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Block                Build AC  Calls   Cached  Uncached    Hit  Output  Time
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  ✓ Block 1 · Service       8/8      1  163,372    19,674  89.3%   2,269   52s
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  TOTAL                     8/8      1  163,372    19,674  89.3%   2,269   52s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blocks: 1/1 verified · 1 on first call · 0 repaired
+<span class="d"> │ </span>  Model:  gpt-6-luna
+<span class="d"> │ </span>  Tokens: 163,372 cached · 19,674 uncached · 2,269 out
+<span class="d"> │ </span>
+<span class="c32">── DRYDOCK SCORE BUILD WORDCOUNT_SPECKIT ────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE RELEASE WORDCOUNT_SPECKIT ───────────────────────────────────────── 20:45:16 ──</span>
+<span class="d">   drydock score release WordCount_speckit
+</span><span class="d"> │ </span>2026-12-24 20:45:16 EST  Calling CODEX/gpt-6-luna (score release)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (score release)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>WordCount_speckit: PASSED — 5 of 5
+<span class="d"> │ </span>
+<span class="d"> │ </span>  001-word-count/FR-001  MET       wordcount.py: main reads sys.stdin.buffer and decodes UTF-8; probe: input `one two\nthree` produced `3\n` with exit 0
+<span class="d"> │ </span>  001-word-count/FR-002  MET       wordcount.py: _WHITESPACE is ` \t\n\r\v\f`; probe: six specified separators and a non-breaking space produced the expected count of 6
+<span class="d"> │ </span>  001-word-count/FR-003  MET       wordcount.py: main catches UnicodeDecodeError and returns 3; probe: invalid byte input returned exit 3 and empty stdout
+<span class="d"> │ </span>  001-word-count/FR-004  MET       wordcount.py: main checks arguments and writes the diagnostic to stderr; probe: `python3 wordcount.py extra` returned exit 2 and empty stdout
+<span class="d"> │ </span>  001-word-count/SC-001  MET       probe: `alpha beta` and `alpha beta\n` both produced `2\n`
+<span class="d"> │ </span>
+<span class="d"> │ </span>Scorecard: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/SCORECARD.md
+<span class="d"> │ </span>Evidence: /home/barlo/projects/drydock/uat/WordCount_speckit/runs/20261225.014349/workspace/targets/WordCount_speckit/evidence/score-release.json
+<span class="c32">── DRYDOCK SCORE RELEASE WORDCOUNT_SPECKIT ─────────────────────────────────────── OK   32.5s ──</span>
+
+<span class="c32">╭─ UAT PASSED: WordCount_speckit ───────────────────────────╮</span>
+<span class="c32">│ Run: 20261225.014349 | Execution: PASS | Acceptance: PASS │</span>
+<span class="c32">│ Verdict: expected PASSED, observed PASSED                 │</span>
+<span class="c32">╰───────────────────────────────────────────────────────────╯</span>
+</pre></article>
+</main>
+</body>
+</html>

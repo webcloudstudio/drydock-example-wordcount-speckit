@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount_speckit/wordcount.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount_speckit/wordcount.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/WordCount_speckit/wordcount.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Count whitespace-delimited words from UTF-8 standard input.&quot;&quot;&quot;
+
+import sys
+
+
+_WHITESPACE = &quot; \t\n\r\v\f&quot;
+
+
+def main(argv: list[str] | None = None) -&gt; int:
+    &quot;&quot;&quot;Run the word counter and return its process exit status.&quot;&quot;&quot;
+    arguments = sys.argv[1:] if argv is None else argv
+    if arguments:
+        print(&quot;wordcount.py: unexpected command-line argument&quot;, file=sys.stderr)
+        return 2
+
+    try:
+        text = sys.stdin.buffer.read().decode(&quot;utf-8&quot;)
+    except UnicodeDecodeError:
+        print(&quot;wordcount.py: standard input is not valid UTF-8&quot;, file=sys.stderr)
+        return 3
+
+    count = _count(text)
+    print(count)
+    return 0
+
+
+def _count(text: str) -&gt; int:
+    &quot;&quot;&quot;Count runs separated by the specification&#x27;s six whitespace characters.&quot;&quot;&quot;
+    return sum(bool(part) for part in text.translate(str.maketrans({c: &quot; &quot; for c in _WHITESPACE})).split(&quot; &quot;))
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</pre></article>
+</main>
+</body>
+</html>
